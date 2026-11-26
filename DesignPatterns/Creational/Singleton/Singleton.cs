@@ -10,14 +10,19 @@ namespace DesignPatterns.Creational
         private static T? _instance;
 
         /// <summary>
-        /// Gets the singleton instance of the specified type <typeparamref name="T"/>.
+        /// Gets the singleton instance of the specified type <typeparamref name="T"/>, creating it on first access.
         /// </summary>
         public static T Instance
         {
             get
             {
-                _instance ??= new T();
-                _instance.OnCreate();
+                if (_instance == null)
+                {
+                    var created = new T();
+                    created.OnCreate();
+                    _instance = created;
+                }
+
                 return _instance;
             }
         }
@@ -30,9 +35,14 @@ namespace DesignPatterns.Creational
         }
 
         /// <summary>
-        /// Called when the singleton instance is created. This method can be overridden in derived classes to provide custom
-        /// initialization logic.
+        /// Called once for the singleton instance, right after it is constructed and before it is first returned from
+        /// <see cref="Instance"/>. This method can be overridden in derived classes to provide custom initialization
+        /// logic.
         /// </summary>
+        /// <remarks>
+        /// If this method throws, the partially initialized instance is discarded and creation is attempted again on the
+        /// next access of <see cref="Instance"/>.
+        /// </remarks>
         protected virtual void OnCreate()
         {
         }

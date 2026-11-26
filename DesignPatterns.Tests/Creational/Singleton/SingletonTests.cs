@@ -67,6 +67,36 @@ public class SingletonTests
         Assert.True(instance.IsInitialized);
     }
 
+    /// <summary>
+    /// Verifies that <c>OnCreate</c> is invoked exactly once, regardless of how many times the instance is accessed.
+    /// </summary>
+    [Fact]
+    public void OnCreate_IsInvokedOnce_OnRepeatedAccess()
+    {
+        for (var i = 0; i < 3; i++)
+        {
+            _ = OnCreateCountingSingleton.Instance;
+        }
+
+        Assert.Equal(1, OnCreateCountingSingleton.OnCreateCalls);
+    }
+
+    /// <summary>
+    /// Verifies that a failure in <c>OnCreate</c> does not leave a partially initialized instance behind: the failure
+    /// surfaces to the caller and creation is attempted again on the next access.
+    /// </summary>
+    [Fact]
+    public void Instance_RetriesCreation_WhenOnCreateFails()
+    {
+        Assert.Throws<InvalidOperationException>(() => FlakySingleton.Instance);
+
+        var instance = FlakySingleton.Instance;
+
+        Assert.True(instance.IsInitialized);
+        Assert.Same(instance, FlakySingleton.Instance);
+        Assert.Equal(2, FlakySingleton.OnCreateCalls);
+    }
+
     private sealed class LazySingleton : Singleton<LazySingleton>
     {
         private static int _constructorCalls;
@@ -115,6 +145,38 @@ public class SingletonTests
         protected override void OnCreate()
         {
             WasConstructedBeforeOnCreate = _constructed;
+            IsInitialized = true;
+        }
+    }
+
+    private sealed class OnCreateCountingSingleton : Singleton<OnCreateCountingSingleton>
+    {
+        private static int _onCreateCalls;
+
+        public static int OnCreateCalls => Volatile.Read(ref _onCreateCalls);
+
+        protected override void OnCreate()
+        {
+            Interlocked.Increment(ref _onCreateCalls);
+        }
+    }
+
+    private sealed class FlakySingleton : Singleton<FlakySingleton>
+    {
+        private static int _onCreateCalls;
+
+        public static int OnCreateCalls => Volatile.Read(ref _onCreateCalls);
+
+        public bool IsInitialized { get; private set; }
+
+        protected override void OnCreate()
+        {
+            // Only the first initialization attempt fails.
+            if (Interlocked.Increment(ref _onCreateCalls) == 1)
+            {
+                throw new InvalidOperationException("Initialization failed.");
+            }
+
             IsInitialized = true;
         }
     }
