@@ -15,5 +15,7 @@ internal class Program
         DirectorSample.Run();
         AbstractFactorySample.Run();
         AbstractFactoryRegistrySample.Run();
+        PrototypeSample.Run();
+        PrototypeRegistrySample.Run();
     }
 }
