@@ -1,0 +1,13 @@
+using DesignPatterns.Samples.Creational;
+
+namespace DesignPatterns.Samples;
+
+internal class Program
+{
+    private static void Main(string[] args)
+    {
+        Console.WriteLine("Hello, World!");
+        SingletonSample.Run();
+        ThreadSafeSingletonSample.Run();
+    }
+}
