@@ -11,5 +11,7 @@ internal class Program
         ThreadSafeSingletonSample.Run();
         CreatorSample.Run();
         ParameterizedCreatorSample.Run();
+        BuilderSample.Run();
+        DirectorSample.Run();
     }
 }
