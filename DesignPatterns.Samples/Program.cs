@@ -9,5 +9,7 @@ internal class Program
         Console.WriteLine("Hello, World!");
         SingletonSample.Run();
         ThreadSafeSingletonSample.Run();
+        CreatorSample.Run();
+        ParameterizedCreatorSample.Run();
     }
 }
