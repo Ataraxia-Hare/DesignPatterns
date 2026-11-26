@@ -13,5 +13,6 @@ internal class Program
         ParameterizedCreatorSample.Run();
         BuilderSample.Run();
         DirectorSample.Run();
+        AbstractFactorySample.Run();
     }
 }
