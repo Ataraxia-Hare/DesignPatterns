@@ -242,7 +242,8 @@ public class AbstractFactoryRegistryTests
     {
         var registry = new AbstractFactoryRegistry<string, INamedFactory>();
 
-        var exception = Assert.Throws<ArgumentNullException>(() => registry.Register("sql", (Func<INamedFactory>)null!));
+        var exception =
+            Assert.Throws<ArgumentNullException>(() => registry.Register("sql", (Func<INamedFactory>)null!));
 
         Assert.Equal("creator", exception.ParamName);
         Assert.False(registry.IsRegistered("sql"));

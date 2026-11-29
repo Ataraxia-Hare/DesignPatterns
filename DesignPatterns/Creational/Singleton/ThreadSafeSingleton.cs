@@ -20,7 +20,7 @@ namespace DesignPatterns.Creational
     /// <typeparam name="T">The type of the singleton instance.</typeparam>
     public abstract class ThreadSafeSingleton<T> where T : ThreadSafeSingleton<T>, new()
     {
-        private static readonly Lazy<T> _instance =
+        private static readonly Lazy<T> InstanceLazy =
             new Lazy<T>(CreateInstance, LazyThreadSafetyMode.ExecutionAndPublication);
 
         /// <summary>
@@ -29,12 +29,12 @@ namespace DesignPatterns.Creational
         /// <exception cref="InvalidOperationException">
         /// <see cref="Instance"/> is accessed recursively while the instance is being created.
         /// </exception>
-        public static T Instance => _instance.Value;
+        public static T Instance => InstanceLazy.Value;
 
         /// <summary>
         /// Gets a value indicating whether the singleton instance of type <typeparamref name="T"/> has been created.
         /// </summary>
-        public static bool IsInstanceCreated => _instance.IsValueCreated;
+        public static bool IsInstanceCreated => InstanceLazy.IsValueCreated;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ThreadSafeSingleton{T}"/> class.

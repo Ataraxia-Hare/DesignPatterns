@@ -57,7 +57,8 @@ public static class ThreadSafeSingletonSample
 
         protected override void OnCreate()
         {
-            Console.WriteLine($"CaseThreadSafeSingleton instance created on thread {Environment.CurrentManagedThreadId}.");
+            Console.WriteLine(
+                $"CaseThreadSafeSingleton instance created on thread {Environment.CurrentManagedThreadId}.");
         }
 
         public override string ToString()
