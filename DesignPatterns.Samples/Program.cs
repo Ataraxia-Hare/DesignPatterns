@@ -18,6 +18,8 @@ internal class Program
         AbstractFactoryRegistrySample.Run();
         PrototypeSample.Run();
         PrototypeRegistrySample.Run();
+        BridgeSample.Run();
+        SwitchableBridgeSample.Run();
         ProxySample.Run();
         VirtualProxySample.Run();
     }
