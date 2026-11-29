@@ -1,4 +1,5 @@
 using DesignPatterns.Samples.Creational;
+using DesignPatterns.Samples.Structural;
 
 namespace DesignPatterns.Samples;
 
@@ -17,5 +18,7 @@ internal class Program
         AbstractFactoryRegistrySample.Run();
         PrototypeSample.Run();
         PrototypeRegistrySample.Run();
+        ProxySample.Run();
+        VirtualProxySample.Run();
     }
 }
