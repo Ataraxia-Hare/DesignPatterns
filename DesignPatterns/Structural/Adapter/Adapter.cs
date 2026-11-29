@@ -28,6 +28,8 @@ namespace DesignPatterns.Structural
     /// subclass of <typeparamref name="TAdaptee"/> and keeps the members of the adaptee out of the interface that
     /// clients see. The class adapter, which derives from the adaptee and implements the target interface at the same
     /// time, and the two-way adapter, which implements the interfaces of both sides, need no support from this class.
+    /// Use <see cref="AdapterRegistry{TTarget}"/> to choose the adapter for an object at run time, based on the type
+    /// of the adaptee.
     /// </para>
     /// </remarks>
     /// <typeparam name="TAdaptee">
