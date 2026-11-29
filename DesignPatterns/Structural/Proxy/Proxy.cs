@@ -31,6 +31,12 @@ namespace DesignPatterns.Structural
     /// A caching proxy answers a member from its cache and only invokes the subject on a cache miss.
     /// </description>
     /// </item>
+    /// <item>
+    /// <description>
+    /// A virtual proxy defers creating an expensive subject until an operation needs it; derive from
+    /// <see cref="VirtualProxy{TSubject}"/> for that.
+    /// </description>
+    /// </item>
     /// </list>
     /// <para>
     /// The hooks identify an operation by name. By default, this is the name of the member that called
@@ -51,7 +57,7 @@ namespace DesignPatterns.Structural
     /// </typeparam>
     public abstract class Proxy<TSubject> where TSubject : class
     {
-        private readonly TSubject _subject;
+        private readonly TSubject? _subject;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Proxy{TSubject}"/> class that controls access to the specified
@@ -62,6 +68,11 @@ namespace DesignPatterns.Structural
         protected Proxy(TSubject subject)
         {
             _subject = subject ?? throw new ArgumentNullException(nameof(subject));
+        }
+
+        // Only VirtualProxy<TSubject> uses this constructor; it supplies the subject by overriding GetSubject.
+        private protected Proxy()
+        {
         }
 
         /// <summary>
@@ -95,7 +106,7 @@ namespace DesignPatterns.Structural
             TResult result;
             try
             {
-                result = validOperation(_subject);
+                result = validOperation(GetSubject());
             }
             catch (Exception exception)
             {
@@ -174,5 +185,7 @@ namespace DesignPatterns.Structural
         protected virtual void OnInvocationFailed(string operationName, Exception exception)
         {
         }
+
+        private protected virtual TSubject GetSubject() => _subject!;
     }
 }
