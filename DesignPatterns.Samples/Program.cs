@@ -28,5 +28,6 @@ internal class Program
         DecoratorPipelineSample.Run();
         FacadeSample.Run();
         FacadeLifecycleSample.Run();
+        FlyweightFactorySample.Run();
     }
 }
