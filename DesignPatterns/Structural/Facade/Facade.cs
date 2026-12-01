@@ -275,6 +275,9 @@ namespace DesignPatterns.Structural
                 if (registeredInstance != null)
                 {
                     _registeredInstances.Add(registeredInstance);
+
+                    // A creator may have returned the object before it was registered, but instances are never owned.
+                    _ownedSubsystems.RemoveAll(owned => ReferenceEquals(owned, registeredInstance));
                 }
             }
         }
