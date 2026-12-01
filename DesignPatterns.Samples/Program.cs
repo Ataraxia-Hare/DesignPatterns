@@ -18,9 +18,15 @@ internal class Program
         AbstractFactoryRegistrySample.Run();
         PrototypeSample.Run();
         PrototypeRegistrySample.Run();
+        AdapterSample.Run();
+        AdapterRegistrySample.Run();
         BridgeSample.Run();
         SwitchableBridgeSample.Run();
         ProxySample.Run();
         VirtualProxySample.Run();
+        DecoratorSample.Run();
+        DecoratorPipelineSample.Run();
+        FacadeSample.Run();
+        FacadeLifecycleSample.Run();
     }
 }
