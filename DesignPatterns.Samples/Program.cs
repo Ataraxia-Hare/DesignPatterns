@@ -29,5 +29,6 @@ internal class Program
         FacadeSample.Run();
         FacadeLifecycleSample.Run();
         FlyweightFactorySample.Run();
+        WeakFlyweightFactorySample.Run();
     }
 }
