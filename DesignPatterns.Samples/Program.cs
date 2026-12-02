@@ -37,6 +37,8 @@ internal class Program
         ChainOfResponsibilitySample.Run();
         CommandSample.Run();
         CommandHistorySample.Run();
+        StateSample.Run();
+        StateContextSample.Run();
         ObserverSample.Run();
         TemplateMethodSample.Run();
         MementoSample.Run();
