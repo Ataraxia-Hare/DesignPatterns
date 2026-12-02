@@ -36,5 +36,8 @@ internal class Program
         CompositeTraversalSample.Run();
         CommandSample.Run();
         CommandHistorySample.Run();
+        MediatorSample.Run();
+        InterpreterSample.Run();
+        InterpreterRulesSample.Run();
     }
 }
