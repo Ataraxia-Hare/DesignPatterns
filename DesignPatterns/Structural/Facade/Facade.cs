@@ -42,6 +42,7 @@ namespace DesignPatterns.Structural
     public abstract class Facade : IDisposable
     {
         private readonly object _gate = new object();
+
         private readonly ConcurrentDictionary<Type, Registration> _registrations =
             new ConcurrentDictionary<Type, Registration>();
 

@@ -28,7 +28,8 @@ public static class DecoratorSample
         var layers = Decorator<IView>.GetLayers(decorated).Select(layer => layer.GetType().Name);
         Console.WriteLine($"Layers: {string.Join(" -> ", layers)}");
         Console.WriteLine($"The decorated view is the text view: {ReferenceEquals(decorated, text)}");
-        Console.WriteLine($"The unwrapped view is the text view: {ReferenceEquals(Decorator<IView>.Unwrap(decorated), text)}");
+        Console.WriteLine(
+            $"The unwrapped view is the text view: {ReferenceEquals(Decorator<IView>.Unwrap(decorated), text)}");
     }
 
     // The client code only depends on IView; it cannot tell whether the view is decorated.
