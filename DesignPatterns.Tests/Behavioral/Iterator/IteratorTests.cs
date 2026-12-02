@@ -114,7 +114,7 @@ public class IteratorTests
         var expected = new InvalidOperationException("Reset failed.");
         iterator.ResetFailure = expected;
 
-        var actual = Assert.Throws<InvalidOperationException>(() => iterator.Reset());
+        var actual = Assert.Throws<InvalidOperationException>(iterator.Reset);
 
         Assert.Same(expected, actual);
         Assert.Equal("first", iterator.Current);
@@ -135,7 +135,7 @@ public class IteratorTests
         }
 
         iterator.ResetFailure = new InvalidOperationException("Reset failed.");
-        Assert.Throws<InvalidOperationException>(() => iterator.Reset());
+        Assert.Throws<InvalidOperationException>(iterator.Reset);
         var moveCalls = iterator.MoveCalls;
 
         Assert.False(iterator.MoveNext());
@@ -151,7 +151,7 @@ public class IteratorTests
         using var iterator = new ForwardOnlyIterator();
         Assert.True(iterator.MoveNext());
 
-        Assert.Throws<NotSupportedException>(() => iterator.Reset());
+        Assert.Throws<NotSupportedException>(iterator.Reset);
 
         Assert.Equal(1, iterator.Current);
         Assert.False(iterator.MoveNext());
@@ -179,7 +179,7 @@ public class IteratorTests
         Assert.Throws<ObjectDisposedException>(() => iterator.Current);
         Assert.Throws<ObjectDisposedException>(() => ((IEnumerator)iterator).Current);
         Assert.Throws<ObjectDisposedException>(() => iterator.MoveNext());
-        Assert.Throws<ObjectDisposedException>(() => iterator.Reset());
+        Assert.Throws<ObjectDisposedException>(iterator.Reset);
         Assert.Equal(moves, iterator.MoveCalls);
         Assert.Equal(0, iterator.ResetCalls);
     }
@@ -209,13 +209,13 @@ public class IteratorTests
         var expected = new InvalidOperationException("Cleanup failed.");
         var iterator = new ProbeIterator { DisposeFailure = expected };
 
-        var actual = Assert.Throws<InvalidOperationException>(() => iterator.Dispose());
+        var actual = Assert.Throws<InvalidOperationException>(iterator.Dispose);
         iterator.Dispose();
 
         Assert.Same(expected, actual);
         Assert.Equal(1, iterator.DisposeCalls);
         Assert.Throws<ObjectDisposedException>(() => iterator.MoveNext());
-        Assert.Throws<ObjectDisposedException>(() => iterator.Reset());
+        Assert.Throws<ObjectDisposedException>(iterator.Reset);
         Assert.Throws<ObjectDisposedException>(() => iterator.Current);
     }
 

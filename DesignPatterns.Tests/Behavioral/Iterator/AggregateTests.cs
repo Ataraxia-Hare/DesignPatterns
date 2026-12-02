@@ -18,7 +18,7 @@ public class AggregateTests
         var aggregate = new TestAggregate<int>(() =>
         {
             calls++;
-            return new ReadOnlyListIterator<int>(new[] { 1, 2 });
+            return new ReadOnlyListIterator<int>([1, 2]);
         });
 
         using var first = aggregate.GetEnumerator();
@@ -77,7 +77,7 @@ public class AggregateTests
     public void Aggregate_SupportsLinq_AndCovariantEnumeration()
     {
         var aggregate = new TestAggregate<string>(() =>
-            new ReadOnlyListIterator<string>(new[] { "one", "three", "two" }));
+            new ReadOnlyListIterator<string>(["one", "three", "two"]));
         IEnumerable<object> objects = aggregate;
 
         Assert.Equal(new[] { 3, 5, 3 }, objects.Select(value => value.ToString()!.Length).ToArray());
@@ -167,7 +167,7 @@ public class AggregateTests
         var expected = new InvalidOperationException("Factory failed.");
         var aggregate = new TestAggregate<int>(() => throw expected);
 
-        var actual = Assert.Throws<InvalidOperationException>(() => aggregate.GetEnumerator());
+        var actual = Assert.Throws<InvalidOperationException>(aggregate.GetEnumerator);
 
         Assert.Same(expected, actual);
     }

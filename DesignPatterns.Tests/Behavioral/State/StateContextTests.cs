@@ -230,7 +230,7 @@ public class StateContextTests
         });
         var context = new RequestContext(state);
 
-        var actual = Assert.Throws<InvalidOperationException>(() => context.Request());
+        var actual = Assert.Throws<InvalidOperationException>(context.Request);
 
         Assert.Same(expected, actual);
         Assert.Same(state, context.State);
@@ -255,7 +255,7 @@ public class StateContextTests
         });
         var context = new RequestContext(initial);
 
-        var actual = Assert.Throws<InvalidOperationException>(() => context.Request());
+        var actual = Assert.Throws<InvalidOperationException>(context.Request);
 
         Assert.Same(expected, actual);
         Assert.Same(replacement, context.State);

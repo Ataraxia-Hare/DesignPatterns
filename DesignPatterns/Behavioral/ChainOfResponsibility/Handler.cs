@@ -58,7 +58,7 @@ namespace DesignPatterns.Behavioral
         {
             var validRequest = request ?? throw new ArgumentNullException(nameof(request));
 
-            for (Handler<TRequest, TResult>? handler = this; handler != null; handler = handler._next)
+            for (var handler = this; handler != null; handler = handler._next)
             {
                 if (handler.TryHandleCore(validRequest, out result))
                 {

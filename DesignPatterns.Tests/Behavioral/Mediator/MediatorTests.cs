@@ -111,7 +111,7 @@ public class MediatorTests
         mediator.Notify(second, notification);
         mediator.Notify(first, notification);
 
-        Assert.Equal(new[] { first, second, first }, mediator.Calls.Select(call => call.Sender));
+        Assert.Equal([first, second, first], mediator.Calls.Select(call => call.Sender));
         Assert.All(mediator.Calls, call => Assert.Same(notification, call.Notification));
     }
 
@@ -130,7 +130,7 @@ public class MediatorTests
         Assert.Same(expected, actual);
         mediator.Callback = null;
         mediator.Notify(sender, "second");
-        Assert.Equal(new[] { "first", "second" }, mediator.Calls.Select(call => call.Notification));
+        Assert.Equal(["first", "second"], mediator.Calls.Select(call => call.Notification));
     }
 
     /// <summary>
@@ -157,7 +157,7 @@ public class MediatorTests
         mediator.Notify(outerSender, "outer");
 
         Assert.Equal(new[] { "enter:outer", "enter:inner", "exit:inner", "exit:outer" }, order);
-        Assert.Equal(new[] { outerSender, innerSender }, mediator.Calls.Select(call => call.Sender));
+        Assert.Equal([outerSender, innerSender], mediator.Calls.Select(call => call.Sender));
     }
 
     /// <summary>
@@ -182,7 +182,7 @@ public class MediatorTests
 
     private sealed class RecordingMediator<TNotification> : Mediator<TNotification> where TNotification : notnull
     {
-        public List<(object Sender, TNotification Notification)> Calls { get; } = new();
+        public List<(object Sender, TNotification Notification)> Calls { get; } = [];
 
         public Action<object, TNotification>? Callback { get; set; }
 

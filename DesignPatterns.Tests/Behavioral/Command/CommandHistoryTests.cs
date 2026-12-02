@@ -109,7 +109,7 @@ public class CommandHistoryTests
         Assert.Throws<InvalidOperationException>(() => history.Redo());
         history.Undo();
         history.Undo();
-        Assert.Equal(new[] { "undo:replacement", "undo:first" }, calls.TakeLast(2));
+        Assert.Equal(["undo:replacement", "undo:first"], calls.TakeLast(2));
     }
 
     /// <summary>
@@ -211,7 +211,7 @@ public class CommandHistoryTests
         {
             history.Redo();
             history.Redo();
-            Assert.Equal(new[] { "execute:second", "execute:third" }, calls.TakeLast(2));
+            Assert.Equal(["execute:second", "execute:third"], calls.TakeLast(2));
         }
         else
         {
@@ -271,6 +271,7 @@ public class CommandHistoryTests
         var nestedCommand = CreateCommand(nestedCalls, "nested");
         var reenter = false;
         var reentryCount = 0;
+
         void Reenter()
         {
             if (reenter)
@@ -337,7 +338,7 @@ public class CommandHistoryTests
         history.Execute(CreateCommand(calls, "next"));
         history.Undo();
         AssertState(history, 0, 1);
-        Assert.Equal(new[] { "execute:next", "undo:next" }, calls.TakeLast(2));
+        Assert.Equal(["execute:next", "undo:next"], calls.TakeLast(2));
     }
 
     /// <summary>

@@ -101,11 +101,11 @@ public class CommandTests
     {
         var receiver = new TextBuffer();
         ICommand[] commands =
-        {
+        [
             new AppendCommand(receiver, "Hello"),
             new ReplaceCommand(receiver, "Replaced"),
-            new AppendCommand(receiver, "!"),
-        };
+            new AppendCommand(receiver, "!")
+        ];
 
         foreach (var command in commands)
         {

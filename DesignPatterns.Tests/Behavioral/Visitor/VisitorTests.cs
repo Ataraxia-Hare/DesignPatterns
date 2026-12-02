@@ -45,7 +45,7 @@ public class VisitorTests
     {
         var number = new NumberElement(7);
         var text = new TextElement("hello");
-        IVisitable<IElementVisitor>[] elements = { number, text, number };
+        IVisitable<IElementVisitor>[] elements = [number, text, number];
         var visitor = new TrackingVisitor();
 
         foreach (var element in elements)
@@ -66,7 +66,7 @@ public class VisitorTests
     [Fact]
     public void Accept_SupportsDifferentOperations_OnTheSameElements()
     {
-        Element[] elements = { new NumberElement(7), new TextElement("hello") };
+        Element[] elements = [new NumberElement(7), new TextElement("hello")];
         var tracking = new TrackingVisitor();
         var total = new TotalVisitor();
 
@@ -300,9 +300,9 @@ public class VisitorTests
 
     private sealed class TrackingVisitor : IElementVisitor
     {
-        public List<Element> Elements { get; } = new();
+        public List<Element> Elements { get; } = [];
 
-        public List<string> Operations { get; } = new();
+        public List<string> Operations { get; } = [];
 
         public void Visit(NumberElement element)
         {
@@ -360,7 +360,7 @@ public class VisitorTests
 
     private sealed class ObjectVisitor : IVisitor<object>
     {
-        public List<object> Elements { get; } = new();
+        public List<object> Elements { get; } = [];
 
         public void Visit(object element)
         {

@@ -6,7 +6,7 @@ public static class TemplateMethodSample
 {
     public static void Run()
     {
-        var report = new ReportData("Release tasks", new[] { "Implement pattern", "Add tests" });
+        var report = new ReportData("Release tasks", ["Implement pattern", "Add tests"]);
         TemplateMethod<ReportData, string> plainText = new PlainTextReport();
         TemplateMethod<ReportData, string> markdown = new MarkdownReport();
 

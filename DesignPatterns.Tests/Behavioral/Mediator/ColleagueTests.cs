@@ -89,8 +89,8 @@ public class ColleagueTests
         first.ChangeValue(10);
         second.ChangeValue(20);
 
-        Assert.Equal(new[] { first, second }, mediator.Calls.Select(call => call.Sender));
-        Assert.Equal(new[] { 10, 20 }, mediator.Calls.Select(call => call.Notification.Value));
+        Assert.Equal([first, second], mediator.Calls.Select(call => call.Sender));
+        Assert.Equal([10, 20], mediator.Calls.Select(call => call.Notification.Value));
         Assert.Equal(10, first.Value);
         Assert.Equal(20, second.Value);
     }
@@ -158,7 +158,7 @@ public class ColleagueTests
 
     private sealed class CallbackMediator : IMediator<ValueChanged>
     {
-        public List<(object Sender, ValueChanged Notification)> Calls { get; } = new();
+        public List<(object Sender, ValueChanged Notification)> Calls { get; } = [];
 
         public Action<object, ValueChanged>? Callback { get; set; }
 

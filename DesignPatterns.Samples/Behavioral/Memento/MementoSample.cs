@@ -7,11 +7,11 @@ public static class MementoSample
     public static void Run()
     {
         var board = new TaskBoard();
-        board.Tasks.AddRange(new[] { "Backlog", "In progress" });
+        board.Tasks.AddRange(["Backlog", "In progress"]);
 
         Console.WriteLine("-- Capture an opaque board checkpoint --");
         PrintBoard("Original board", board);
-        IMemento checkpoint = board.CreateMemento();
+        var checkpoint = board.CreateMemento();
         board.Tasks.RemoveAt(0);
         board.Tasks.Add("Done");
         PrintBoard("After edits", board);
@@ -32,10 +32,10 @@ public static class MementoSample
 
     private sealed class TaskBoard : Originator<List<string>>
     {
-        public List<string> Tasks { get; private set; } = new();
+        public List<string> Tasks { get; private set; } = [];
 
-        protected override List<string> CaptureState() => new(Tasks);
+        protected override List<string> CaptureState() => [..Tasks];
 
-        protected override void RestoreState(List<string> state) => Tasks = new List<string>(state);
+        protected override void RestoreState(List<string> state) => Tasks = [..state];
     }
 }

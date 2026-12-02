@@ -237,7 +237,7 @@ public class DecoratorTests
 
         var layers = Decorator<IGreeter>.GetLayers(outer);
 
-        Assert.Equal(new IGreeter[] { outer, middle, inner, greeter }, layers);
+        Assert.Equal([outer, middle, inner, greeter], layers);
     }
 
     /// <summary>

@@ -233,7 +233,7 @@ public class TemplateMethodTests
         Assert.Equal(3, template.Completions.Count);
         Assert.Equal(Enumerable.Repeat(new[] { "before", "core", "after" }, 3).SelectMany(steps => steps),
             template.Steps);
-        Assert.Equal(new[] { "first", "second", "first" }, template.Completions.Select(call => call.Input));
+        Assert.Equal(["first", "second", "first"], template.Completions.Select(call => call.Input));
     }
 
     /// <summary>
@@ -258,7 +258,7 @@ public class TemplateMethodTests
 
         Assert.Equal(new[] { "before:outer", "before:inner", "after:inner:inner", "after:outer:outer" }, order);
         Assert.Equal(new[] { "before", "before", "core", "after", "core", "after" }, template.Steps);
-        Assert.Equal(new[] { "inner", "outer" }, template.Completions.Select(call => call.Result));
+        Assert.Equal(["inner", "outer"], template.Completions.Select(call => call.Result));
     }
 
     private sealed class IdentityTemplate<T> : TemplateMethod<T, T> where T : notnull
@@ -294,11 +294,11 @@ public class TemplateMethodTests
             _operation = operation;
         }
 
-        public List<string> Steps { get; } = new();
+        public List<string> Steps { get; } = [];
 
-        public List<TInput> Inputs { get; } = new();
+        public List<TInput> Inputs { get; } = [];
 
-        public List<(TInput Input, TResult Result)> Completions { get; } = new();
+        public List<(TInput Input, TResult Result)> Completions { get; } = [];
 
         public Action<TInput>? Before { get; set; }
 

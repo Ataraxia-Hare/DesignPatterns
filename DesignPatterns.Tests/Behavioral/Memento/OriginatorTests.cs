@@ -117,11 +117,11 @@ public class OriginatorTests
         var originator = new TestOriginator<int>(42);
         var other = new TestOriginator<int>(7);
         IMemento[] invalidMementos =
-        {
+        [
             other.CreateMemento(),
             new TestOriginator<string>("different state type").CreateMemento(),
-            new CustomMemento(),
-        };
+            new CustomMemento()
+        ];
 
         foreach (var memento in invalidMementos)
         {
@@ -233,11 +233,11 @@ public class OriginatorTests
 
     private sealed class ListOriginator : Originator<List<string>>
     {
-        public List<string> Items { get; private set; } = new();
+        public List<string> Items { get; private set; } = [];
 
-        protected override List<string> CaptureState() => new(Items);
+        protected override List<string> CaptureState() => [..Items];
 
-        protected override void RestoreState(List<string> state) => Items = new List<string>(state);
+        protected override void RestoreState(List<string> state) => Items = [..state];
     }
 
     private sealed class CustomMemento : IMemento

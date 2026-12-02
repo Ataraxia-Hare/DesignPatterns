@@ -3,7 +3,7 @@ using DesignPatterns.Behavioral;
 namespace DesignPatterns.Tests.Behavioral;
 
 /// <summary>
-/// Tests for the Strategy contract and <see cref="StrategyContext{TInput, TResult}"/>.
+/// Tests for the Strategy contract and <see cref="StrategyContext{TInput,TResult}"/>.
 /// </summary>
 public class StrategyContextTests
 {
@@ -104,9 +104,10 @@ public class StrategyContextTests
     {
         var first = new MultiplyingStrategy(2);
         var second = new MultiplyingStrategy(3);
-        var context = new StrategyContext<int, int>(first);
-
-        context.Strategy = second;
+        var context = new StrategyContext<int, int>(first)
+        {
+            Strategy = second
+        };
 
         Assert.Same(second, context.Strategy);
         Assert.Empty(first.Inputs);
@@ -193,9 +194,10 @@ public class StrategyContextTests
     {
         using var first = new MultiplyingStrategy(2);
         using var second = new MultiplyingStrategy(3);
-        var context = new StrategyContext<int, int>(first);
-
-        context.Strategy = second;
+        var context = new StrategyContext<int, int>(first)
+        {
+            Strategy = second
+        };
 
         Assert.False(first.IsDisposed);
         Assert.False(second.IsDisposed);
@@ -270,12 +272,12 @@ public class StrategyContextTests
 
         public bool IsDisposed { get; private set; }
 
+        public void Dispose() => IsDisposed = true;
+
         public int Execute(int input)
         {
             Inputs.Add(input);
             return input * Factor;
         }
-
-        public void Dispose() => IsDisposed = true;
     }
 }

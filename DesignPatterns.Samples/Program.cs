@@ -39,8 +39,8 @@ internal class Program
         CommandHistorySample.Run();
         StateSample.Run();
         StateContextSample.Run();
-        ObserverSample.Run();
         TemplateMethodSample.Run();
+        ObserverSample.Run();
         MementoSample.Run();
         MementoHistorySample.Run();
         IteratorSample.Run();

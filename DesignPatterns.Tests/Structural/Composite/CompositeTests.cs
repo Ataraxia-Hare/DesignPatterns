@@ -44,7 +44,7 @@ public class CompositeTests
         group.Add(second);
         group.Add(third);
 
-        Assert.Equal(new IItem[] { first, second, third }, group.Children);
+        Assert.Equal([first, second, third], group.Children);
     }
 
     /// <summary>
@@ -398,7 +398,7 @@ public class CompositeTests
         var removed = group.Remove(b);
 
         Assert.True(removed);
-        Assert.Equal(new IItem[] { a, c }, group.Children);
+        Assert.Equal([a, c], group.Children);
     }
 
     /// <summary>
@@ -447,7 +447,7 @@ public class CompositeTests
 
         group.Remove(a);
 
-        Assert.Equal(new IItem[] { b, a }, group.Children);
+        Assert.Equal([b, a], group.Children);
     }
 
     /// <summary>
@@ -856,7 +856,7 @@ public class CompositeTests
         {
         }
 
-        public List<string> Calls { get; } = new();
+        public List<string> Calls { get; } = [];
 
         public Action<IItem>? WhenAdding { get; set; }
 
@@ -913,13 +913,13 @@ public class CompositeTests
             Name = name;
         }
 
+        public List<IItem> Members { get; } = [];
+
+        public IReadOnlyList<IItem> Children => Members;
+
         public string Name { get; }
 
         public int Weight => Members.Sum(member => member.Weight);
-
-        public List<IItem> Members { get; } = new();
-
-        public IReadOnlyList<IItem> Children => Members;
     }
 
     private sealed class OwnedLeaf : IItem
@@ -929,11 +929,11 @@ public class CompositeTests
             Name = name;
         }
 
+        public SingleParentGroup? Parent { get; set; }
+
         public string Name { get; }
 
         public int Weight => 1;
-
-        public SingleParentGroup? Parent { get; set; }
     }
 
     private sealed class SingleParentGroup : Group

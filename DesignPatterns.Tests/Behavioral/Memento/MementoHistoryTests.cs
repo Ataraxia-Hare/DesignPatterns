@@ -134,7 +134,7 @@ public class MementoHistoryTests
         AssertState(history, 2, 0);
         originator.Value = 10;
 
-        Assert.Throws<InvalidOperationException>(() => history.Redo());
+        Assert.Throws<InvalidOperationException>(history.Redo);
         history.Undo();
         Assert.Equal(1, originator.Value);
         history.Undo();

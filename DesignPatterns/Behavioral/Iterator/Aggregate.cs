@@ -23,16 +23,6 @@ namespace DesignPatterns.Behavioral
         }
 
         /// <summary>
-        /// Creates a new iterator positioned before the first element.
-        /// </summary>
-        /// <returns>A non-null iterator with traversal state independent of every other iterator.</returns>
-        /// <remarks>
-        /// Implementations must return a fresh iterator for each call. The caller owns and disposes the iterator,
-        /// not the aggregate or its elements. Storage mutation and thread-safety policies belong to the derived class.
-        /// </remarks>
-        public abstract IEnumerator<T> CreateIterator();
-
-        /// <summary>
         /// Creates an iterator for standard generic enumeration.
         /// </summary>
         /// <returns>The new iterator returned by <see cref="CreateIterator"/>.</returns>
@@ -43,5 +33,15 @@ namespace DesignPatterns.Behavioral
         }
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+        /// <summary>
+        /// Creates a new iterator positioned before the first element.
+        /// </summary>
+        /// <returns>A non-null iterator with traversal state independent of every other iterator.</returns>
+        /// <remarks>
+        /// Implementations must return a fresh iterator for each call. The caller owns and disposes the iterator,
+        /// not the aggregate or its elements. Storage mutation and thread-safety policies belong to the derived class.
+        /// </remarks>
+        public abstract IEnumerator<T> CreateIterator();
     }
 }

@@ -103,11 +103,11 @@ public class BridgeTests
     public void Abstractions_CombineWithEveryImplementor_WithoutAClassPerCombination()
     {
         Func<IRenderer, Document>[] abstractions =
-        {
+        [
             renderer => new Document(renderer),
-            renderer => new NumberedDocument(renderer),
-        };
-        Func<IRenderer>[] implementors = { () => new PlainRenderer(), () => new MarkdownRenderer() };
+            renderer => new NumberedDocument(renderer)
+        ];
+        Func<IRenderer>[] implementors = [() => new PlainRenderer(), () => new MarkdownRenderer()];
         var expected = new[]
         {
             "REPORT\nrevenue",
@@ -248,7 +248,7 @@ public class BridgeTests
 
     private sealed class RecordingRenderer : IRenderer
     {
-        public List<string> Calls { get; } = new();
+        public List<string> Calls { get; } = [];
 
         public string RenderTitle(string text)
         {

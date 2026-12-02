@@ -85,8 +85,8 @@ public class SwitchableBridgeTests
         logger.Log("after");
 
         Assert.Same(second, logger.CurrentSink);
-        Assert.Equal(new[] { "before" }, first.Messages);
-        Assert.Equal(new[] { "after" }, second.Messages);
+        Assert.Equal(["before"], first.Messages);
+        Assert.Equal(["after"], second.Messages);
     }
 
     /// <summary>
@@ -120,7 +120,7 @@ public class SwitchableBridgeTests
         logger.Log("again");
 
         Assert.Same(first, logger.CurrentSink);
-        Assert.Equal(new[] { "again" }, first.Messages);
+        Assert.Equal(["again"], first.Messages);
         Assert.Empty(second.Messages);
         Assert.Equal(2, logger.SwitchingCalls.Count);
     }
@@ -209,7 +209,7 @@ public class SwitchableBridgeTests
 
         logger.Log("still first");
 
-        Assert.Equal(new[] { "still first" }, first.Messages);
+        Assert.Equal(["still first"], first.Messages);
         Assert.Empty(second.Messages);
     }
 
@@ -223,8 +223,10 @@ public class SwitchableBridgeTests
         var first = new RecordingSink("first");
         var second = new RecordingSink("second");
         var third = new RecordingSink("third");
-        var logger = new Logger(first);
-        logger.OnSwitchingHandler = (_, _) => throw new NotSupportedException("rejected");
+        var logger = new Logger(first)
+        {
+            OnSwitchingHandler = (_, _) => throw new NotSupportedException("rejected")
+        };
         Assert.Throws<NotSupportedException>(() => logger.UseSink(second));
         logger.OnSwitchingHandler = null;
 
@@ -375,7 +377,7 @@ public class SwitchableBridgeTests
 
         await runningSwitch.WaitAsync(WaitTimeout);
 
-        Assert.Equal(new[] { "during" }, first.Messages);
+        Assert.Equal(["during"], first.Messages);
         Assert.Same(second, logger.CurrentSink);
     }
 
@@ -511,8 +513,8 @@ public class SwitchableBridgeTests
 
     private sealed class RecordingSink : ISink
     {
-        private readonly string _name;
         private readonly ConcurrentQueue<string> _messages = new();
+        private readonly string _name;
 
         public RecordingSink(string name)
         {
@@ -539,7 +541,7 @@ public class SwitchableBridgeTests
 
         public int LoggedCount => Volatile.Read(ref _loggedCount);
 
-        public List<(ISink Old, ISink New)> SwitchingCalls { get; } = new();
+        public List<(ISink Old, ISink New)> SwitchingCalls { get; } = [];
 
         public Action<ISink, ISink>? OnSwitchingHandler { get; set; }
 

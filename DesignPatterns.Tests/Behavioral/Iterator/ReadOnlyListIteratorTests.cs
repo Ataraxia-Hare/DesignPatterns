@@ -45,7 +45,7 @@ public class ReadOnlyListIteratorTests
     [InlineData(true)]
     public void MoveNext_HandlesEmptyList(bool reverse)
     {
-        using var iterator = new ReadOnlyListIterator<int>(Array.Empty<int>(), reverse);
+        using var iterator = new ReadOnlyListIterator<int>([], reverse);
 
         Assert.False(iterator.MoveNext());
         Assert.False(iterator.MoveNext());
@@ -62,7 +62,7 @@ public class ReadOnlyListIteratorTests
     [InlineData(true)]
     public void MoveNext_HandlesSingleElementList(bool reverse)
     {
-        using var iterator = new ReadOnlyListIterator<int>(new[] { 42 }, reverse);
+        using var iterator = new ReadOnlyListIterator<int>([42], reverse);
 
         Assert.True(iterator.MoveNext());
         Assert.Equal(42, iterator.Current);
@@ -78,7 +78,7 @@ public class ReadOnlyListIteratorTests
     [InlineData(true)]
     public void Current_PreservesNullElements(bool reverse)
     {
-        string?[] items = { null, "middle", null };
+        string?[] items = [null, "middle", null];
         using var iterator = new ReadOnlyListIterator<string?>(items, reverse);
 
         Assert.True(iterator.MoveNext());
@@ -124,7 +124,7 @@ public class ReadOnlyListIteratorTests
         using var iterator = new ReadOnlyListIterator<int>(items, reverse);
         Assert.Equal(reverse ? new[] { 2, 1 } : new[] { 1, 2 }, ReadRemaining(iterator));
         items.Clear();
-        items.AddRange(new[] { 4, 5, 6 });
+        items.AddRange([4, 5, 6]);
 
         Assert.False(iterator.MoveNext());
         iterator.Reset();
@@ -141,7 +141,7 @@ public class ReadOnlyListIteratorTests
     [InlineData(true)]
     public void Reset_RestartsAnActiveIterator(bool reverse)
     {
-        using var iterator = new ReadOnlyListIterator<int>(new[] { 1, 2 }, reverse);
+        using var iterator = new ReadOnlyListIterator<int>([1, 2], reverse);
         Assert.True(iterator.MoveNext());
 
         iterator.Reset();
@@ -240,9 +240,9 @@ public class ReadOnlyListIteratorTests
 
     private sealed class FailingList : IReadOnlyList<int>
     {
-        public int Count => 2;
         public int IndexReads { get; private set; }
         public Exception? Failure { get; set; }
+        public int Count => 2;
 
         public int this[int index]
         {

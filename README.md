@@ -11,9 +11,12 @@ For a behavioral example, see [Command: queued requests and reversible text edit
 
 For state-dependent behavior and transitions, see [State: turnstile requests and playback controls](DesignPatterns.Samples/Behavioral/State/README.md), its [implementation](DesignPatterns/Behavioral/State/), and its [unit tests](DesignPatterns.Tests/Behavioral/State/).
 
-For publish/subscribe notifications, see [Observer: weather station updates](DesignPatterns.Samples/Behavioral/Observer/README.md), its [implementation](DesignPatterns/Behavioral/Observer/), and its [unit tests](DesignPatterns.Tests/Behavioral/Observer/).
-
 For a fixed algorithm with customizable steps, see [Template Method: shared report workflows](DesignPatterns.Samples/Behavioral/TemplateMethod/README.md), its [implementation](DesignPatterns/Behavioral/TemplateMethod/), and its [unit tests](DesignPatterns.Tests/Behavioral/TemplateMethod/).
+
+For publish/subscribe notifications,
+see [Observer: weather station updates](DesignPatterns.Samples/Behavioral/Observer/README.md),
+its [implementation](DesignPatterns/Behavioral/Observer/), and
+its [unit tests](DesignPatterns.Tests/Behavioral/Observer/).
 
 For state checkpoints, see [Memento: opaque snapshots and text editing history](DesignPatterns.Samples/Behavioral/Memento/README.md), its [implementation](DesignPatterns/Behavioral/Memento/), and its [unit tests](DesignPatterns.Tests/Behavioral/Memento/).
 

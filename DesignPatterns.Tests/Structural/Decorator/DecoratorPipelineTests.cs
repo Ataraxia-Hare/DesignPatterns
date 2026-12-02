@@ -204,7 +204,7 @@ public class DecoratorPipelineTests
 
         Assert.NotSame(first, second);
         Assert.Equal(2, created.Count);
-        Assert.Equal(new[] { 2, 1 }, created.Select(decorator => decorator.Calls));
+        Assert.Equal([2, 1], created.Select(decorator => decorator.Calls));
     }
 
     /// <summary>

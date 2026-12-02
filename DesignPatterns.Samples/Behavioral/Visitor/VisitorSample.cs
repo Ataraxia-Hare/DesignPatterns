@@ -6,7 +6,7 @@ public static class VisitorSample
 {
     public static void Run()
     {
-        IVisitable<IShapeVisitor>[] shapes = { new Circle(2), new Rectangle(3, 4) };
+        IVisitable<IShapeVisitor>[] shapes = [new Circle(2), new Rectangle(3, 4)];
         var description = new DescriptionVisitor();
         var area = new AreaVisitor();
 
@@ -66,7 +66,7 @@ public static class VisitorSample
 
     private sealed class DescriptionVisitor : IShapeVisitor
     {
-        public List<string> Descriptions { get; } = new();
+        public List<string> Descriptions { get; } = [];
 
         public void Visit(Circle element)
         {
