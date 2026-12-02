@@ -10,7 +10,7 @@
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
-        <PackageId>DesignPatterns</PackageId>
+        <PackageId>Ataraxia.DesignPatterns</PackageId>
         <Version>0.1.0</Version>
 
         <Authors>Ataraxia-Hare</Authors>
