@@ -2,7 +2,7 @@
 
 The Composite pattern composes objects into part-whole hierarchies and lets clients use an individual object and a group of objects through the same component type. A composite implements the operations of that type in terms of its children, while a leaf performs the operation itself. This is useful for file systems, organization charts, menus, and other nested structures. However, the shared component type can obscure whether an object is a leaf or a group, and constraints such as single-parent ownership must be implemented by the application.
 
-This sample includes three implementations:
+The examples use the following library types:
 
 - [`IComposite<TComponent>`](../../../DesignPatterns/Structural/Composite/IComposite.cs): identifies a component that exposes children, so traversal can distinguish composites from leaves.
 - [`Composite<TComponent>`](../../../DesignPatterns/Structural/Composite/Composite.cs): manages ordered children and prevents cycles, with hooks for application-specific behavior.
@@ -13,7 +13,7 @@ The implementations use these roles:
 | Role | Member | Description |
 | --- | --- | --- |
 | Component | `IFileSystemItem`, `IEmployee` | The common type that declares operations shared by leaves and composites. |
-| Leaf | `FileItem`, an employee without reports | Performs its operation directly and has no children. |
+| Leaf | `FileItem` | Answers size queries directly and does not expose child management. |
 | Composite | `Folder`, `Employee` | Implements the component type and composes children of that same component type. |
 | Child management | `Add`, `Insert`, `Remove`, `Clear` | Adds, orders and removes direct children of a composite. Leaves do not implement these operations. |
 | Composite marker | `IComposite<TComponent>.Children` | Exposes a composite's ordered children as a read-only view. |
@@ -81,7 +81,7 @@ When a file's size changes, it invalidates its parent's cache. Each folder clear
 
 ## Depth-First Traversal
 
-In [`CompositeTraversalSample.cs`](CompositeTraversalSample.cs), an organization chart is built from `Employee` leaves and composites. `DescendantsWithDepth` visits every report in depth-first pre-order and returns its depth, while `Descendants` returns only the components:
+In [`CompositeTraversalSample.cs`](CompositeTraversalSample.cs), every `Employee` can have reports. An employee with no reports is an empty composite, unlike the `FileItem` leaf in the file-system example. `DescendantsWithDepth` visits every report in depth-first pre-order and returns its depth, while `Descendants` returns only the components:
 
 ```csharp
 foreach (var (employee, depth) in ceo.DescendantsWithDepth())
@@ -142,3 +142,9 @@ People below Avery: 5
 ```
 
 The file-system sample demonstrates the uniform component interface and cycle prevention. The hooks sample applies application-specific parent ownership and cache invalidation without adding those policies to the base class. The organization chart demonstrates ordered depth-first traversal and the depth reported for each descendant.
+
+To run just the [Composite unit tests](../../../DesignPatterns.Tests/Structural/Composite/):
+
+```sh
+dotnet test DesignPatterns.Tests --filter "FullyQualifiedName~Structural.Composite"
+```
