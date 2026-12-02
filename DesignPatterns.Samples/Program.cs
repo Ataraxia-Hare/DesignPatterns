@@ -1,4 +1,5 @@
 using DesignPatterns.Samples.Creational;
+using DesignPatterns.Samples.Structural;
 
 namespace DesignPatterns.Samples;
 
@@ -17,5 +18,20 @@ internal class Program
         AbstractFactoryRegistrySample.Run();
         PrototypeSample.Run();
         PrototypeRegistrySample.Run();
+        AdapterSample.Run();
+        AdapterRegistrySample.Run();
+        BridgeSample.Run();
+        SwitchableBridgeSample.Run();
+        ProxySample.Run();
+        VirtualProxySample.Run();
+        DecoratorSample.Run();
+        DecoratorPipelineSample.Run();
+        FacadeSample.Run();
+        FacadeLifecycleSample.Run();
+        FlyweightFactorySample.Run();
+        WeakFlyweightFactorySample.Run();
+        CompositeSample.Run();
+        CompositeHooksSample.Run();
+        CompositeTraversalSample.Run();
     }
 }
