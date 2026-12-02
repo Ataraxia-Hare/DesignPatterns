@@ -4,7 +4,7 @@ using DesignPatterns.Creational;
 namespace DesignPatterns.Tests.Creational;
 
 /// <summary>
-/// Tests for <see cref="AbstractFactoryRegistry{TKey, TFactory}"/>.
+/// Tests for <see cref="AbstractFactoryRegistry{TKey,TFactory}"/>.
 /// </summary>
 /// <remarks>
 /// Every test builds its own registry, so the tests are independent of each other and of the execution order.
@@ -96,7 +96,7 @@ public class AbstractFactoryRegistryTests
         });
 
         Assert.True(registry.IsRegistered("lazy"));
-        Assert.Equal(new[] { "lazy" }, registry.Keys);
+        Assert.Equal(["lazy"], registry.Keys);
         Assert.Equal(0, creatorCalls);
 
         var first = registry.Get("lazy");
@@ -341,8 +341,8 @@ public class AbstractFactoryRegistryTests
         var snapshot = registry.Keys;
         registry.Register("c", new NamedFactory("c"));
 
-        Assert.Equal(new[] { "a", "b" }, snapshot.OrderBy(key => key, StringComparer.Ordinal));
-        Assert.Equal(new[] { "a", "b", "c" }, registry.Keys.OrderBy(key => key, StringComparer.Ordinal));
+        Assert.Equal(["a", "b"], snapshot.OrderBy(key => key, StringComparer.Ordinal));
+        Assert.Equal(["a", "b", "c"], registry.Keys.OrderBy(key => key, StringComparer.Ordinal));
     }
 
     /// <summary>

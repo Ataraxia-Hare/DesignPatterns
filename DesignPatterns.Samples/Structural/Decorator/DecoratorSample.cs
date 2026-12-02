@@ -55,7 +55,10 @@ public static class DecoratorSample
             _lines = text.Split('\n');
         }
 
-        public IReadOnlyList<string> Render() => _lines;
+        public IReadOnlyList<string> Render()
+        {
+            return _lines;
+        }
     }
 
     private sealed class BorderDecorator : Decorator<IView>, IView

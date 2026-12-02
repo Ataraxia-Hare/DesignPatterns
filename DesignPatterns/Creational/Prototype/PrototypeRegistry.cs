@@ -41,7 +41,10 @@ namespace DesignPatterns.Creational
         /// <summary>
         /// Gets the number of registered prototypes.
         /// </summary>
-        public int Count => _prototypes.Count;
+        public int Count
+        {
+            get { return _prototypes.Count; }
+        }
 
         /// <summary>
         /// Registers a prototype under the specified key, replacing the prototype that is already registered under that

@@ -64,7 +64,10 @@ namespace DesignPatterns.Creational
         /// The order of the keys is unspecified. Registrations made after the property was read are not reflected in the
         /// returned collection.
         /// </remarks>
-        public IReadOnlyCollection<TKey> Keys => _factories.Keys.ToArray();
+        public IReadOnlyCollection<TKey> Keys
+        {
+            get { return _factories.Keys.ToArray(); }
+        }
 
         /// <summary>
         /// Registers an existing factory instance under the specified key.

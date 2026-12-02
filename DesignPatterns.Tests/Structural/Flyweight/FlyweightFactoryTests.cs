@@ -4,7 +4,7 @@ using DesignPatterns.Structural;
 namespace DesignPatterns.Tests.Structural;
 
 /// <summary>
-/// Tests for <see cref="FlyweightFactory{TKey, TFlyweight}"/>.
+/// Tests for <see cref="FlyweightFactory{TKey,TFlyweight}"/>.
 /// </summary>
 /// <remarks>
 /// Every test builds its own factory, so the tests are independent of each other and of the execution order.
@@ -226,7 +226,7 @@ public class FlyweightFactoryTests
         var factory = new FlyweightFactory<string, IShape>(key => new Circle(key), StringComparer.OrdinalIgnoreCase);
 
         Assert.Same(factory.GetFlyweight("circle"), factory.GetFlyweight("CIRCLE"));
-        Assert.Equal(new[] { "circle" }, factory.Keys);
+        Assert.Equal(["circle"], factory.Keys);
     }
 
     /// <summary>
@@ -247,7 +247,8 @@ public class FlyweightFactoryTests
     public void GetFlyweight_SupportsValueTypeAndTupleKeys()
     {
         var numbers = new FlyweightFactory<int, IShape>(key => new Circle(key.ToString()));
-        var composites = new FlyweightFactory<(string Name, int Size), IShape>(key => new Circle($"{key.Name}-{key.Size}"));
+        var composites =
+            new FlyweightFactory<(string Name, int Size), IShape>(key => new Circle($"{key.Name}-{key.Size}"));
 
         Assert.Equal("7", numbers.GetFlyweight(7).Name);
         Assert.Same(composites.GetFlyweight(("circle", 2)), composites.GetFlyweight(("circle", 2)));
@@ -277,7 +278,7 @@ public class FlyweightFactoryTests
         Assert.IsType<Circle>(await creation);
 
         Assert.Empty(keys);
-        Assert.Equal(new[] { "pending" }, factory.Keys);
+        Assert.Equal(["pending"], factory.Keys);
     }
 
     /// <summary>
@@ -310,7 +311,8 @@ public class FlyweightFactoryTests
     [Fact]
     public void Interface_SupportsVariance()
     {
-        IFlyweightFactory<string, IShape> factory = new FlyweightFactory<object, Circle>(key => new Circle(key.ToString()!));
+        IFlyweightFactory<string, IShape> factory =
+            new FlyweightFactory<object, Circle>(key => new Circle(key.ToString()!));
 
         Assert.Equal("circle", factory.GetFlyweight("circle").Name);
     }
@@ -378,8 +380,11 @@ public class FlyweightFactoryTests
             Inner = inner;
         }
 
-        public string Name => "composite";
-
         public IShape Inner { get; }
+
+        public string Name
+        {
+            get { return "composite"; }
+        }
     }
 }

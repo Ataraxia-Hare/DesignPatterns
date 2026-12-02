@@ -54,7 +54,7 @@ public class CompositeExtensionsTests
         second.Add(new Leaf("second-child"));
 
         Assert.Equal(
-            new[] { "first", "first-child", "middle", "second", "second-child" },
+            ["first", "first-child", "middle", "second", "second-child"],
             root.Descendants().Select(component => component.Name));
     }
 
@@ -74,14 +74,13 @@ public class CompositeExtensionsTests
         second.Add(new Leaf("second-child"));
 
         Assert.Equal(
-            new[]
-            {
+            [
                 ("first", 1),
                 ("first-child", 2),
                 ("middle", 1),
                 ("second", 1),
                 ("second-child", 2)
-            },
+            ],
             root.DescendantsWithDepth().Select(item => (item.Component.Name, item.Depth)));
     }
 
@@ -102,10 +101,10 @@ public class CompositeExtensionsTests
         root.Add(right);
 
         Assert.Equal(
-            new[] { "left", "shared", "leaf", "right", "shared", "leaf" },
+            ["left", "shared", "leaf", "right", "shared", "leaf"],
             root.Descendants().Select(component => component.Name));
         Assert.Equal(
-            new[] { 1, 2, 3, 1, 2, 3 },
+            [1, 2, 3, 1, 2, 3],
             root.DescendantsWithDepth().Select(item => item.Depth));
     }
 
@@ -120,7 +119,7 @@ public class CompositeExtensionsTests
 
         root.Add(new Leaf("added-later"));
 
-        Assert.Equal(new[] { "added-later" }, descendants.Select(component => component.Name));
+        Assert.Equal(["added-later"], descendants.Select(component => component.Name));
     }
 
     /// <summary>
@@ -134,7 +133,7 @@ public class CompositeExtensionsTests
         child.Members.Add(new Leaf("leaf"));
         root.Members.Add(child);
 
-        Assert.Equal(new[] { "child", "leaf" }, root.Descendants().Select(component => component.Name));
+        Assert.Equal(["child", "leaf"], root.Descendants().Select(component => component.Name));
     }
 
     /// <summary>
@@ -189,10 +188,13 @@ public class CompositeExtensionsTests
             Name = name;
         }
 
+        public List<INode> Members { get; } = [];
+
+        public IReadOnlyList<INode> Children
+        {
+            get { return Members; }
+        }
+
         public string Name { get; }
-
-        public List<INode> Members { get; } = new();
-
-        public IReadOnlyList<INode> Children => Members;
     }
 }

@@ -39,8 +39,8 @@ namespace DesignPatterns.Structural
     public abstract class VirtualProxy<TSubject> : Proxy<TSubject> where TSubject : class
     {
         private readonly object _creationLock = new object();
-        private TSubject? _subject;
         private bool _isCreatingSubject;
+        private TSubject? _subject;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="VirtualProxy{TSubject}"/> class. The subject is not created
@@ -53,7 +53,10 @@ namespace DesignPatterns.Structural
         /// <summary>
         /// Gets a value indicating whether the subject has been created.
         /// </summary>
-        public bool IsSubjectCreated => Volatile.Read(ref _subject) != null;
+        public bool IsSubjectCreated
+        {
+            get { return Volatile.Read(ref _subject) != null; }
+        }
 
         /// <summary>
         /// Creates the real subject. This factory method is called by the first invocation that reaches the subject, and

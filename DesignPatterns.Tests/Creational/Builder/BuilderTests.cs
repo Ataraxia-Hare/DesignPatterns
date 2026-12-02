@@ -313,7 +313,10 @@ public class BuilderTests
 
         public bool OnBuildReceivedCurrentProduct { get; private set; }
 
-        public int CreateProductCalls => Calls.Count(call => call == "CreateProduct");
+        public int CreateProductCalls
+        {
+            get { return Calls.Count(call => call == "CreateProduct"); }
+        }
 
         public DocumentBuilder AddPart(string part)
         {
@@ -398,13 +401,16 @@ public class BuilderTests
     private sealed class GreetingBuilder : Builder<Greeting>
     {
         private const int MaxLength = 20;
+        private string? _name;
 
         private string? _salutation;
-        private string? _name;
 
         public int ProductsCreated { get; private set; }
 
-        public bool HasParts => _salutation != null || _name != null;
+        public bool HasParts
+        {
+            get { return _salutation != null || _name != null; }
+        }
 
         public GreetingBuilder WithSalutation(string salutation)
         {

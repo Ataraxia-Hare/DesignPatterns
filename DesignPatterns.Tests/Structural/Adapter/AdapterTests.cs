@@ -251,7 +251,10 @@ public class AdapterTests
         {
         }
 
-        public FahrenheitThermometer WrappedThermometer => Adaptee;
+        public FahrenheitThermometer WrappedThermometer
+        {
+            get { return Adaptee; }
+        }
 
         public double ReadCelsius()
         {

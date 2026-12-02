@@ -44,7 +44,7 @@ public class CompositeTests
         group.Add(second);
         group.Add(third);
 
-        Assert.Equal(new IItem[] { first, second, third }, group.Children);
+        Assert.Equal([first, second, third], group.Children);
     }
 
     /// <summary>
@@ -398,7 +398,7 @@ public class CompositeTests
         var removed = group.Remove(b);
 
         Assert.True(removed);
-        Assert.Equal(new IItem[] { a, c }, group.Children);
+        Assert.Equal([a, c], group.Children);
     }
 
     /// <summary>
@@ -447,7 +447,7 @@ public class CompositeTests
 
         group.Remove(a);
 
-        Assert.Equal(new IItem[] { b, a }, group.Children);
+        Assert.Equal([b, a], group.Children);
     }
 
     /// <summary>
@@ -783,7 +783,10 @@ public class CompositeTests
         return current;
     }
 
-    private static string[] NamesOf(IEnumerable<IItem> items) => items.Select(item => item.Name).ToArray();
+    private static string[] NamesOf(IEnumerable<IItem> items)
+    {
+        return items.Select(item => item.Name).ToArray();
+    }
 
     private static void RunConcurrently(Action<int> action)
     {
@@ -847,7 +850,10 @@ public class CompositeTests
 
         public string Name { get; }
 
-        public int Weight => Children.Sum(child => child.Weight);
+        public int Weight
+        {
+            get { return Children.Sum(child => child.Weight); }
+        }
     }
 
     private sealed class RecordingGroup : Group
@@ -856,7 +862,7 @@ public class CompositeTests
         {
         }
 
-        public List<string> Calls { get; } = new();
+        public List<string> Calls { get; } = [];
 
         public Action<IItem>? WhenAdding { get; set; }
 
@@ -894,16 +900,28 @@ public class CompositeTests
         {
         }
 
-        public override bool Equals(object? obj) => true;
+        public override bool Equals(object? obj)
+        {
+            return true;
+        }
 
-        public override int GetHashCode() => 0;
+        public override int GetHashCode()
+        {
+            return 0;
+        }
     }
 
     private sealed class ObjectGroup : Composite<object>, IItem
     {
-        public string Name => "mixed";
+        public string Name
+        {
+            get { return "mixed"; }
+        }
 
-        public int Weight => Children.Count;
+        public int Weight
+        {
+            get { return Children.Count; }
+        }
     }
 
     private sealed class ForeignComposite : IComposite<IItem>, IItem
@@ -913,13 +931,19 @@ public class CompositeTests
             Name = name;
         }
 
+        public List<IItem> Members { get; } = [];
+
+        public IReadOnlyList<IItem> Children
+        {
+            get { return Members; }
+        }
+
         public string Name { get; }
 
-        public int Weight => Members.Sum(member => member.Weight);
-
-        public List<IItem> Members { get; } = new();
-
-        public IReadOnlyList<IItem> Children => Members;
+        public int Weight
+        {
+            get { return Members.Sum(member => member.Weight); }
+        }
     }
 
     private sealed class OwnedLeaf : IItem
@@ -929,11 +953,14 @@ public class CompositeTests
             Name = name;
         }
 
+        public SingleParentGroup? Parent { get; set; }
+
         public string Name { get; }
 
-        public int Weight => 1;
-
-        public SingleParentGroup? Parent { get; set; }
+        public int Weight
+        {
+            get { return 1; }
+        }
     }
 
     private sealed class SingleParentGroup : Group

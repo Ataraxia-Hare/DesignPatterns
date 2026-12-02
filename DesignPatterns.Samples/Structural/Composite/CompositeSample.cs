@@ -68,7 +68,10 @@ public static class CompositeSample
 
         public string Name { get; }
 
-        public int Size => Children.Sum(child => child.Size);
+        public int Size
+        {
+            get { return Children.Sum(child => child.Size); }
+        }
 
         public void Print(string indent)
         {

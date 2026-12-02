@@ -1,3 +1,4 @@
+using DesignPatterns.Samples.Behavioral;
 using DesignPatterns.Samples.Creational;
 using DesignPatterns.Samples.Structural;
 
@@ -33,5 +34,22 @@ internal class Program
         CompositeSample.Run();
         CompositeHooksSample.Run();
         CompositeTraversalSample.Run();
+        ChainOfResponsibilitySample.Run();
+        CommandSample.Run();
+        CommandHistorySample.Run();
+        StateSample.Run();
+        StateContextSample.Run();
+        TemplateMethodSample.Run();
+        ObserverSample.Run();
+        MementoSample.Run();
+        MementoHistorySample.Run();
+        IteratorSample.Run();
+        TreeIteratorSample.Run();
+        VisitorSample.Run();
+        MediatorSample.Run();
+        InterpreterSample.Run();
+        InterpreterRulesSample.Run();
+        StrategySample.Run();
+        DelegateStrategySample.Run();
     }
 }

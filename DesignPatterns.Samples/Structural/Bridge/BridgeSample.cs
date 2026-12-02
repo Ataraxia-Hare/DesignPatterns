@@ -124,9 +124,15 @@ public static class BridgeSample
             }
         }
 
-        public void VolumeUp() => ChangeVolume(VolumeStep);
+        public void VolumeUp()
+        {
+            ChangeVolume(VolumeStep);
+        }
 
-        public void VolumeDown() => ChangeVolume(-VolumeStep);
+        public void VolumeDown()
+        {
+            ChangeVolume(-VolumeStep);
+        }
 
         private void ChangeVolume(int delta)
         {

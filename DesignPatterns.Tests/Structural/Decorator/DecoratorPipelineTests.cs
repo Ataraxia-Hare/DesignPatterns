@@ -204,7 +204,7 @@ public class DecoratorPipelineTests
 
         Assert.NotSame(first, second);
         Assert.Equal(2, created.Count);
-        Assert.Equal(new[] { 2, 1 }, created.Select(decorator => decorator.Calls));
+        Assert.Equal([2, 1], created.Select(decorator => decorator.Calls));
     }
 
     /// <summary>
@@ -471,12 +471,18 @@ public class DecoratorPipelineTests
 
     private sealed class Greeter : IGreeter
     {
-        public string Greet(string name) => $"Hello, {name}";
+        public string Greet(string name)
+        {
+            return $"Hello, {name}";
+        }
     }
 
     private sealed class FormalGreeter : IGreeter
     {
-        public string Greet(string name) => $"Good day, {name}";
+        public string Greet(string name)
+        {
+            return $"Good day, {name}";
+        }
     }
 
     private sealed class ExclamationDecorator : Decorator<IGreeter>, IGreeter
@@ -485,7 +491,10 @@ public class DecoratorPipelineTests
         {
         }
 
-        public string Greet(string name) => $"{Component.Greet(name)}!";
+        public string Greet(string name)
+        {
+            return $"{Component.Greet(name)}!";
+        }
     }
 
     private sealed class BracketDecorator : Decorator<IGreeter>, IGreeter
@@ -494,7 +503,10 @@ public class DecoratorPipelineTests
         {
         }
 
-        public string Greet(string name) => $"[{Component.Greet(name)}]";
+        public string Greet(string name)
+        {
+            return $"[{Component.Greet(name)}]";
+        }
     }
 
     // Counts its own calls, so that tests can tell whether stacks share a decorator.
@@ -506,7 +518,10 @@ public class DecoratorPipelineTests
         {
         }
 
-        public int Calls => Volatile.Read(ref _calls);
+        public int Calls
+        {
+            get { return Volatile.Read(ref _calls); }
+        }
 
         public string Greet(string name)
         {

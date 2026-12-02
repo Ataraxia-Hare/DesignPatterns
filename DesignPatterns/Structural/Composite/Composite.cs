@@ -67,7 +67,10 @@ namespace DesignPatterns.Structural
         /// A read-only view of the children. The view is live: it reflects every later change of the composite, so a
         /// client that needs a stable sequence while the composite can change must copy it.
         /// </value>
-        public IReadOnlyList<TComponent> Children => _readOnlyChildren;
+        public IReadOnlyList<TComponent> Children
+        {
+            get { return _readOnlyChildren; }
+        }
 
         /// <summary>
         /// Adds a child at the end of this composite.
@@ -323,9 +326,15 @@ namespace DesignPatterns.Structural
         {
             public static readonly ReferenceComparer Instance = new ReferenceComparer();
 
-            bool IEqualityComparer<object>.Equals(object? x, object? y) => ReferenceEquals(x, y);
+            bool IEqualityComparer<object>.Equals(object? x, object? y)
+            {
+                return ReferenceEquals(x, y);
+            }
 
-            public int GetHashCode(object obj) => RuntimeHelpers.GetHashCode(obj);
+            public int GetHashCode(object obj)
+            {
+                return RuntimeHelpers.GetHashCode(obj);
+            }
         }
     }
 }

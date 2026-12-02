@@ -34,7 +34,7 @@ public class AbstractFactoryTests
     {
         AbstractFactory factory = new LightFactory();
 
-        IButton button = factory.Create<IButton>();
+        var button = factory.Create<IButton>();
 
         Assert.IsType<Button>(button);
     }
@@ -223,13 +223,13 @@ public class AbstractFactoryTests
     {
         var dialog = factory.Create<IDialog>();
 
-        return new[]
-        {
+        return
+        [
             factory.Create<IButton>().Family,
             factory.Create<ICheckbox>().Family,
             dialog.Family,
-            dialog.ConfirmButton.Family,
-        };
+            dialog.ConfirmButton.Family
+        ];
     }
 
     private interface IButton
@@ -321,7 +321,10 @@ public class AbstractFactoryTests
             });
         }
 
-        public int CreatorCalls => Volatile.Read(ref _creatorCalls);
+        public int CreatorCalls
+        {
+            get { return Volatile.Read(ref _creatorCalls); }
+        }
     }
 
     private sealed class NullProductFactory : AbstractFactory

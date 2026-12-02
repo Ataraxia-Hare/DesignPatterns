@@ -92,7 +92,10 @@ public static class VirtualProxySample
             Height = height;
         }
 
-        public static int LoadCount => Volatile.Read(ref _loadCount);
+        public static int LoadCount
+        {
+            get { return Volatile.Read(ref _loadCount); }
+        }
 
         public string FileName { get; }
 
@@ -122,7 +125,10 @@ public static class VirtualProxySample
 
         public int Height { get; }
 
-        public string Draw() => Invoke(image => image.Draw());
+        public string Draw()
+        {
+            return Invoke(image => image.Draw());
+        }
 
         protected override IImage CreateSubject()
         {

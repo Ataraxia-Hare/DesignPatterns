@@ -88,7 +88,7 @@ public class PrototypeTests
     [Fact]
     public void Clone_CopiesEachConcreteType_WhenCloningThroughRootType()
     {
-        Shape[] originals = { new Circle("c-1", "red", 5), new Square("s-1", "blue", 7) };
+        Shape[] originals = [new Circle("c-1", "red", 5), new Square("s-1", "blue", 7)];
 
         var clones = originals.Select(shape => shape.Clone()).ToArray();
 
@@ -123,7 +123,7 @@ public class PrototypeTests
     [Fact]
     public void Clone_CreatesShallowCopy_ByDefault()
     {
-        var original = new ShallowDocument("report", new List<string> { "draft" });
+        var original = new ShallowDocument("report", ["draft"]);
 
         var clone = original.Clone();
         clone.Tags.Add("reviewed");
@@ -139,7 +139,7 @@ public class PrototypeTests
     [Fact]
     public void OnCloned_CanDeepCopyMembers_SoTheCloneDoesNotShareThem()
     {
-        var original = new DeepDocument("report", new List<string> { "draft" });
+        var original = new DeepDocument("report", ["draft"]);
 
         var clone = original.Clone();
         clone.Tags.Add("reviewed");
@@ -253,7 +253,7 @@ public class PrototypeTests
     [Fact]
     public void Clone_ReturnsDistinctCopies_WhenCalledConcurrently()
     {
-        var original = new DeepDocument("report", new List<string> { "draft", "reviewed" });
+        var original = new DeepDocument("report", ["draft", "reviewed"]);
         var clones = new DeepDocument[ConcurrentThreadCount];
 
         RunConcurrently(index => clones[index] = original.Clone());
@@ -358,7 +358,10 @@ public class PrototypeTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
     }
 
     private sealed class ShallowDocument : Prototype<ShallowDocument>
@@ -435,7 +438,10 @@ public class PrototypeTests
     {
         private static int _onClonedCalls;
 
-        public static int OnClonedCalls => Volatile.Read(ref _onClonedCalls);
+        public static int OnClonedCalls
+        {
+            get { return Volatile.Read(ref _onClonedCalls); }
+        }
 
         protected override void OnCloned(OnClonedCountingPrototype source)
         {
@@ -447,7 +453,10 @@ public class PrototypeTests
     {
         private static int _onClonedCalls;
 
-        public static int OnClonedCalls => Volatile.Read(ref _onClonedCalls);
+        public static int OnClonedCalls
+        {
+            get { return Volatile.Read(ref _onClonedCalls); }
+        }
 
         public int Value { get; set; }
 

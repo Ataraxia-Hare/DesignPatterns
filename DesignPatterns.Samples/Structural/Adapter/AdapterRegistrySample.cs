@@ -187,7 +187,10 @@ public static class AdapterRegistrySample
             _recipient = recipient;
         }
 
-        public void Send(string message) => Adaptee.Deliver(_recipient, "Notification", message);
+        public void Send(string message)
+        {
+            Adaptee.Deliver(_recipient, "Notification", message);
+        }
     }
 
     private sealed class SmsNotifier : Adapter<SmsGateway>, INotifier
@@ -199,7 +202,10 @@ public static class AdapterRegistrySample
             _phoneNumber = phoneNumber;
         }
 
-        public void Send(string message) => Adaptee.Transmit(_phoneNumber, message);
+        public void Send(string message)
+        {
+            Adaptee.Transmit(_phoneNumber, message);
+        }
     }
 
     private sealed class ChatNotifier : Adapter<ChatBot>, INotifier
@@ -211,7 +217,10 @@ public static class AdapterRegistrySample
             _channel = channel;
         }
 
-        public void Send(string message) => Adaptee.Post(_channel, message);
+        public void Send(string message)
+        {
+            Adaptee.Post(_channel, message);
+        }
     }
 
     private sealed class ConsoleNotifier : INotifier

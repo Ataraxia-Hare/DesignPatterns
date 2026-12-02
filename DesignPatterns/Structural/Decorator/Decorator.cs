@@ -64,7 +64,10 @@ namespace DesignPatterns.Structural
         protected TComponent Component { get; }
 
         /// <inheritdoc />
-        TComponent IDecorator<TComponent>.Component => Component;
+        TComponent IDecorator<TComponent>.Component
+        {
+            get { return Component; }
+        }
 
         /// <summary>
         /// Gets the component at the bottom of a stack of decorators, the one that is not a decorator itself, by

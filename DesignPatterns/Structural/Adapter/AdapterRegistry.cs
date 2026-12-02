@@ -69,7 +69,10 @@ namespace DesignPatterns.Structural
         /// <summary>
         /// Gets the number of registered adapter factories.
         /// </summary>
-        public int Count => _adapterFactories.Count;
+        public int Count
+        {
+            get { return _adapterFactories.Count; }
+        }
 
         /// <summary>
         /// Registers the factory that adapts objects of the specified type, replacing the factory that is already

@@ -48,16 +48,25 @@ public static class FacadeSample
 
     private sealed class Amplifier
     {
-        public void PlayMusic(string genre) => Console.WriteLine($"Amplifier is playing {genre} music.");
-
         public Amplifier()
         {
             Console.WriteLine("Amplifier created.");
         }
 
-        public void SetVolume(int volume) => Console.WriteLine($"Amplifier volume set to {volume}.");
+        public void PlayMusic(string genre)
+        {
+            Console.WriteLine($"Amplifier is playing {genre} music.");
+        }
 
-        public void TurnOff() => Console.WriteLine("Amplifier turned off.");
+        public void SetVolume(int volume)
+        {
+            Console.WriteLine($"Amplifier volume set to {volume}.");
+        }
+
+        public void TurnOff()
+        {
+            Console.WriteLine("Amplifier turned off.");
+        }
     }
 
     private sealed class StreamingPlayer
@@ -70,11 +79,20 @@ public static class FacadeSample
             Console.WriteLine("Streaming player created.");
         }
 
-        public void PlayMusic(string genre) => _amplifier.PlayMusic(genre);
+        public void PlayMusic(string genre)
+        {
+            _amplifier.PlayMusic(genre);
+        }
 
-        public void PlayMovie(string title) => Console.WriteLine($"Playing movie: {title}.");
+        public void PlayMovie(string title)
+        {
+            Console.WriteLine($"Playing movie: {title}.");
+        }
 
-        public void Stop() => Console.WriteLine("Streaming player stopped.");
+        public void Stop()
+        {
+            Console.WriteLine("Streaming player stopped.");
+        }
     }
 
     private sealed class Projector
@@ -84,9 +102,15 @@ public static class FacadeSample
             Console.WriteLine("Projector created.");
         }
 
-        public void Show(string title) => Console.WriteLine($"Projector showing: {title}.");
+        public void Show(string title)
+        {
+            Console.WriteLine($"Projector showing: {title}.");
+        }
 
-        public void TurnOff() => Console.WriteLine("Projector turned off.");
+        public void TurnOff()
+        {
+            Console.WriteLine("Projector turned off.");
+        }
     }
 
     private sealed class TheaterLights
@@ -96,8 +120,14 @@ public static class FacadeSample
             Console.WriteLine("Theater lights created.");
         }
 
-        public void Dim() => Console.WriteLine("Theater lights dimmed.");
+        public void Dim()
+        {
+            Console.WriteLine("Theater lights dimmed.");
+        }
 
-        public void Brighten() => Console.WriteLine("Theater lights brightened.");
+        public void Brighten()
+        {
+            Console.WriteLine("Theater lights brightened.");
+        }
     }
 }

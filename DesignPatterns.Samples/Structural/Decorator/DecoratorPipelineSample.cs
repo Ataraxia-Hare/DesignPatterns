@@ -74,7 +74,10 @@ public static class DecoratorPipelineSample
             _address = address;
         }
 
-        public void Send(string message) => Console.WriteLine($"[email {_address}] {message}");
+        public void Send(string message)
+        {
+            Console.WriteLine($"[email {_address}] {message}");
+        }
     }
 
     private sealed class SmsNotifier : Decorator<INotifier>, INotifier

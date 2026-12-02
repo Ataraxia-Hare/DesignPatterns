@@ -52,7 +52,10 @@ public static class FacadeLifecycleSample
             Console.WriteLine("Database connection opened.");
         }
 
-        public void Dispose() => Console.WriteLine("Database connection closed.");
+        public void Dispose()
+        {
+            Console.WriteLine("Database connection closed.");
+        }
     }
 
     private sealed class ReportQuery : IDisposable
@@ -63,9 +66,15 @@ public static class FacadeLifecycleSample
             Console.WriteLine("Report query prepared.");
         }
 
-        public void Run() => Console.WriteLine("Report: revenue increased by 8%.");
+        public void Dispose()
+        {
+            Console.WriteLine("Report query released.");
+        }
 
-        public void Dispose() => Console.WriteLine("Report query released.");
+        public void Run()
+        {
+            Console.WriteLine("Report: revenue increased by 8%.");
+        }
     }
 
     private sealed class MailClient : IDisposable
@@ -75,15 +84,24 @@ public static class FacadeLifecycleSample
             Console.WriteLine("Mail client created.");
         }
 
-        public void Dispose() => Console.WriteLine("Mail client disposed.");
+        public void Dispose()
+        {
+            Console.WriteLine("Mail client disposed.");
+        }
     }
 
     private sealed class AuditLog : IDisposable
     {
         public bool IsDisposed { get; private set; }
 
-        public void Record(string message) => Console.WriteLine($"Audit log: {message}");
+        public void Dispose()
+        {
+            IsDisposed = true;
+        }
 
-        public void Dispose() => IsDisposed = true;
+        public void Record(string message)
+        {
+            Console.WriteLine($"Audit log: {message}");
+        }
     }
 }

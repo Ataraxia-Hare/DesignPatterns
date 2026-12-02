@@ -874,7 +874,8 @@ public class FacadeTests
 
         foreach (var thread in threads)
         {
-            Assert.True(thread.Join(ConcurrentTestTimeout), "A thread did not finish in time, which suggests a deadlock.");
+            Assert.True(thread.Join(ConcurrentTestTimeout),
+                "A thread did not finish in time, which suggests a deadlock.");
         }
 
         Assert.Empty(failures);
@@ -1015,7 +1016,10 @@ public class FacadeTests
             _log = log;
         }
 
-        public int DisposeCount => Volatile.Read(ref _disposeCount);
+        public int DisposeCount
+        {
+            get { return Volatile.Read(ref _disposeCount); }
+        }
 
         public Exception? DisposeFailure { get; init; }
 

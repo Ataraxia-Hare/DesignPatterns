@@ -186,6 +186,9 @@ namespace DesignPatterns.Structural
         {
         }
 
-        private protected virtual TSubject GetSubject() => _subject!;
+        private protected virtual TSubject GetSubject()
+        {
+            return _subject!;
+        }
     }
 }

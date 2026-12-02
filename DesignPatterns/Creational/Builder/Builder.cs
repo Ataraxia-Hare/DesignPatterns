@@ -54,7 +54,10 @@ namespace DesignPatterns.Creational
         /// <exception cref="InvalidOperationException">
         /// The product had to be created and <see cref="CreateProduct"/> returned <see langword="null"/>.
         /// </exception>
-        protected TProduct Product => GetOrCreateProduct();
+        protected TProduct Product
+        {
+            get { return GetOrCreateProduct(); }
+        }
 
         /// <summary>
         /// Completes the product and returns it. The product under construction is used if the steps have created

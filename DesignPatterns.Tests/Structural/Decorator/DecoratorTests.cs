@@ -237,7 +237,7 @@ public class DecoratorTests
 
         var layers = Decorator<IGreeter>.GetLayers(outer);
 
-        Assert.Equal(new IGreeter[] { outer, middle, inner, greeter }, layers);
+        Assert.Equal([outer, middle, inner, greeter], layers);
     }
 
     /// <summary>
@@ -357,7 +357,10 @@ public class DecoratorTests
 
     private sealed class Greeter : IGreeter
     {
-        public string Greet(string name) => $"Hello, {name}";
+        public string Greet(string name)
+        {
+            return $"Hello, {name}";
+        }
     }
 
     private sealed class ExclamationDecorator : Decorator<IGreeter>, IGreeter
@@ -366,9 +369,15 @@ public class DecoratorTests
         {
         }
 
-        public IGreeter Wrapped => Component;
+        public IGreeter Wrapped
+        {
+            get { return Component; }
+        }
 
-        public string Greet(string name) => $"{Component.Greet(name)}!";
+        public string Greet(string name)
+        {
+            return $"{Component.Greet(name)}!";
+        }
     }
 
     private sealed class BracketDecorator : Decorator<IGreeter>, IGreeter
@@ -377,7 +386,10 @@ public class DecoratorTests
         {
         }
 
-        public string Greet(string name) => $"[{Component.Greet(name)}]";
+        public string Greet(string name)
+        {
+            return $"[{Component.Greet(name)}]";
+        }
     }
 
     // Implements IDecorator<IGreeter> directly instead of deriving from Decorator<IGreeter>.
@@ -390,14 +402,23 @@ public class DecoratorTests
 
         public IGreeter Component { get; }
 
-        public string Greet(string name) => Component.Greet(name);
+        public string Greet(string name)
+        {
+            return Component.Greet(name);
+        }
     }
 
     private sealed class NullComponentDecorator : IGreeter, IDecorator<IGreeter>
     {
-        public IGreeter Component => null!;
+        public IGreeter Component
+        {
+            get { return null!; }
+        }
 
-        public string Greet(string name) => name;
+        public string Greet(string name)
+        {
+            return name;
+        }
     }
 
     private abstract class Channel
@@ -407,7 +428,10 @@ public class DecoratorTests
 
     private sealed class PlainChannel : Channel
     {
-        public override string Send(string message) => message;
+        public override string Send(string message)
+        {
+            return message;
+        }
     }
 
     // A decorator of an abstract class has to derive from it, so it cannot derive from Decorator<Channel>.
@@ -420,6 +444,9 @@ public class DecoratorTests
 
         public Channel Component { get; }
 
-        public override string Send(string message) => Component.Send($"> {message}");
+        public override string Send(string message)
+        {
+            return Component.Send($"> {message}");
+        }
     }
 }

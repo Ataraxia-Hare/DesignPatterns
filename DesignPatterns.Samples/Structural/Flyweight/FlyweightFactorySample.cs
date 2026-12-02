@@ -53,11 +53,11 @@ public static class FlyweightFactorySample
             Texture = texture;
         }
 
-        public string Name { get; }
-
         public string Color { get; }
 
         public string Texture { get; }
+
+        public string Name { get; }
 
         public string RenderAt(int x, int y)
         {
@@ -78,7 +78,10 @@ public static class FlyweightFactorySample
             _kind = kind;
         }
 
-        public ITreeKind Kind => _kind;
+        public ITreeKind Kind
+        {
+            get { return _kind; }
+        }
 
         public string Render()
         {

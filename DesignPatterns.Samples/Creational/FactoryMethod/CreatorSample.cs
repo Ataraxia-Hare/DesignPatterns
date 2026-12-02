@@ -42,7 +42,10 @@ public static class CreatorSample
     {
         private readonly List<IDocument> _openDocuments = new();
 
-        public int OpenDocumentCount => _openDocuments.Count;
+        public int OpenDocumentCount
+        {
+            get { return _openDocuments.Count; }
+        }
 
         public void NewDocument()
         {

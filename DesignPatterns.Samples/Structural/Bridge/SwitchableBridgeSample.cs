@@ -101,11 +101,20 @@ public static class SwitchableBridgeSample
 
     private sealed class ConsoleSink : ILogSink
     {
-        public string Name => "console";
+        public string Name
+        {
+            get { return "console"; }
+        }
 
-        public bool IsAvailable => true;
+        public bool IsAvailable
+        {
+            get { return true; }
+        }
 
-        public void Write(string line) => Console.WriteLine($"[console] {line}");
+        public void Write(string line)
+        {
+            Console.WriteLine($"[console] {line}");
+        }
 
         public void Flush()
         {
@@ -123,13 +132,19 @@ public static class SwitchableBridgeSample
             IsAvailable = isAvailable;
         }
 
+        public int BufferedCount
+        {
+            get { return _lines.Count; }
+        }
+
         public string Name { get; }
 
         public bool IsAvailable { get; }
 
-        public int BufferedCount => _lines.Count;
-
-        public void Write(string line) => _lines.Add(line);
+        public void Write(string line)
+        {
+            _lines.Add(line);
+        }
 
         public void Flush()
         {
@@ -146,13 +161,25 @@ public static class SwitchableBridgeSample
     {
         private int _count;
 
-        public string Name => "counter";
+        public int Count
+        {
+            get { return Volatile.Read(ref _count); }
+        }
 
-        public bool IsAvailable => true;
+        public string Name
+        {
+            get { return "counter"; }
+        }
 
-        public int Count => Volatile.Read(ref _count);
+        public bool IsAvailable
+        {
+            get { return true; }
+        }
 
-        public void Write(string line) => Interlocked.Increment(ref _count);
+        public void Write(string line)
+        {
+            Interlocked.Increment(ref _count);
+        }
 
         public void Flush()
         {
@@ -169,7 +196,10 @@ public static class SwitchableBridgeSample
         {
         }
 
-        public int MessageCount => Volatile.Read(ref _messageCount);
+        public int MessageCount
+        {
+            get { return Volatile.Read(ref _messageCount); }
+        }
 
         public void Info(string message)
         {
@@ -179,7 +209,10 @@ public static class SwitchableBridgeSample
             sink.Write($"#{number} {message}");
         }
 
-        public void UseSink(ILogSink sink) => SwitchImplementor(sink);
+        public void UseSink(ILogSink sink)
+        {
+            SwitchImplementor(sink);
+        }
 
         protected override void OnSwitching(ILogSink oldSink, ILogSink newSink)
         {
