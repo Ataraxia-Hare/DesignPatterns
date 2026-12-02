@@ -36,6 +36,7 @@ internal class Program
         CompositeTraversalSample.Run();
         CommandSample.Run();
         CommandHistorySample.Run();
+        ObserverSample.Run();
         TemplateMethodSample.Run();
         MementoSample.Run();
         MementoHistorySample.Run();

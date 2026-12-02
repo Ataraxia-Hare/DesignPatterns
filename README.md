@@ -7,6 +7,8 @@ Browse the [samples by pattern](DesignPatterns.Samples/), or start with [Composi
 
 For a behavioral example, see [Command: queued requests and reversible text edits](DesignPatterns.Samples/Behavioral/Command/README.md), its [implementation](DesignPatterns/Behavioral/Command/), and its [unit tests](DesignPatterns.Tests/Behavioral/Command/).
 
+For publish/subscribe notifications, see [Observer: weather station updates](DesignPatterns.Samples/Behavioral/Observer/README.md), its [implementation](DesignPatterns/Behavioral/Observer/), and its [unit tests](DesignPatterns.Tests/Behavioral/Observer/).
+
 For a fixed algorithm with customizable steps, see [Template Method: shared report workflows](DesignPatterns.Samples/Behavioral/TemplateMethod/README.md), its [implementation](DesignPatterns/Behavioral/TemplateMethod/), and its [unit tests](DesignPatterns.Tests/Behavioral/TemplateMethod/).
 
 For state checkpoints, see [Memento: opaque snapshots and text editing history](DesignPatterns.Samples/Behavioral/Memento/README.md), its [implementation](DesignPatterns/Behavioral/Memento/), and its [unit tests](DesignPatterns.Tests/Behavioral/Memento/).
