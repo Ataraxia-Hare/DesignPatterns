@@ -263,7 +263,10 @@ public class TemplateMethodTests
 
     private sealed class IdentityTemplate<T> : TemplateMethod<T, T> where T : notnull
     {
-        protected override T ExecuteCore(T input) => input;
+        protected override T ExecuteCore(T input)
+        {
+            return input;
+        }
     }
 
     private sealed class MutableValue
@@ -273,16 +276,28 @@ public class TemplateMethodTests
 
     private sealed class PreparingTemplate : TemplateMethod<MutableValue, int>
     {
-        protected override void OnExecuting(MutableValue input) => input.Value++;
+        protected override void OnExecuting(MutableValue input)
+        {
+            input.Value++;
+        }
 
-        protected override int ExecuteCore(MutableValue input) => input.Value;
+        protected override int ExecuteCore(MutableValue input)
+        {
+            return input.Value;
+        }
     }
 
     private sealed class CompletingTemplate : TemplateMethod<MutableValue, MutableValue>
     {
-        protected override MutableValue ExecuteCore(MutableValue input) => input;
+        protected override MutableValue ExecuteCore(MutableValue input)
+        {
+            return input;
+        }
 
-        protected override void OnExecuted(MutableValue input, MutableValue result) => result.Value++;
+        protected override void OnExecuted(MutableValue input, MutableValue result)
+        {
+            result.Value++;
+        }
     }
 
     private sealed class RecordingTemplate<TInput, TResult> : TemplateMethod<TInput, TResult> where TInput : notnull

@@ -24,23 +24,29 @@ namespace DesignPatterns.Creational
             new Lazy<T>(CreateInstance, LazyThreadSafetyMode.ExecutionAndPublication);
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="ThreadSafeSingleton{T}"/> class.
+        /// </summary>
+        protected ThreadSafeSingleton()
+        {
+        }
+
+        /// <summary>
         /// Gets the singleton instance of the specified type <typeparamref name="T"/>, creating it on first access.
         /// </summary>
         /// <exception cref="InvalidOperationException">
         /// <see cref="Instance"/> is accessed recursively while the instance is being created.
         /// </exception>
-        public static T Instance => InstanceLazy.Value;
+        public static T Instance
+        {
+            get { return InstanceLazy.Value; }
+        }
 
         /// <summary>
         /// Gets a value indicating whether the singleton instance of type <typeparamref name="T"/> has been created.
         /// </summary>
-        public static bool IsInstanceCreated => InstanceLazy.IsValueCreated;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ThreadSafeSingleton{T}"/> class.
-        /// </summary>
-        protected ThreadSafeSingleton()
+        public static bool IsInstanceCreated
         {
+            get { return InstanceLazy.IsValueCreated; }
         }
 
         /// <summary>

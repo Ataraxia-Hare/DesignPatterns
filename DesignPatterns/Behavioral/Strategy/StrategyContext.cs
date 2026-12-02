@@ -43,8 +43,8 @@ namespace DesignPatterns.Behavioral
         /// <exception cref="ArgumentNullException">The assigned value is <see langword="null"/>.</exception>
         public IStrategy<TInput, TResult> Strategy
         {
-            get => _strategy;
-            set => _strategy = value ?? throw new ArgumentNullException(nameof(value));
+            get { return _strategy; }
+            set { _strategy = value ?? throw new ArgumentNullException(nameof(value)); }
         }
 
         /// <summary>
@@ -52,6 +52,9 @@ namespace DesignPatterns.Behavioral
         /// </summary>
         /// <param name="input">The input passed directly to the selected strategy.</param>
         /// <returns>The result returned by the selected strategy.</returns>
-        public TResult Execute(TInput input) => _strategy.Execute(input);
+        public TResult Execute(TInput input)
+        {
+            return _strategy.Execute(input);
+        }
     }
 }

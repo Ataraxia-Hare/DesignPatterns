@@ -49,7 +49,10 @@ namespace DesignPatterns.Structural
         /// <summary>
         /// Gets the number of decorator factories that have been added to this pipeline.
         /// </summary>
-        public int Count => Volatile.Read(ref _decoratorFactories).Length;
+        public int Count
+        {
+            get { return Volatile.Read(ref _decoratorFactories).Length; }
+        }
 
         /// <summary>
         /// Adds a decorator factory behind the factories that were added before it, so that its decorator wraps the

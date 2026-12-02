@@ -50,7 +50,10 @@ namespace DesignPatterns.Behavioral
             }
         }
 
-        object? IEnumerator.Current => Current;
+        object? IEnumerator.Current
+        {
+            get { return Current; }
+        }
 
         /// <summary>
         /// Advances to the next element, invalidating the previous current element before traversal begins.

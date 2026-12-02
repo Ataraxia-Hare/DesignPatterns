@@ -24,29 +24,41 @@ namespace DesignPatterns.Behavioral
     /// </remarks>
     public sealed class CommandHistory
     {
-        private readonly Stack<IUndoableCommand> _undoCommands = new Stack<IUndoableCommand>();
         private readonly Stack<IUndoableCommand> _redoCommands = new Stack<IUndoableCommand>();
+        private readonly Stack<IUndoableCommand> _undoCommands = new Stack<IUndoableCommand>();
         private bool _isExecuting;
 
         /// <summary>
         /// Gets the number of successfully executed commands that can be undone.
         /// </summary>
-        public int UndoCount => _undoCommands.Count;
+        public int UndoCount
+        {
+            get { return _undoCommands.Count; }
+        }
 
         /// <summary>
         /// Gets the number of undone commands that can be redone.
         /// </summary>
-        public int RedoCount => _redoCommands.Count;
+        public int RedoCount
+        {
+            get { return _redoCommands.Count; }
+        }
 
         /// <summary>
         /// Gets a value indicating whether there is a command to undo.
         /// </summary>
-        public bool CanUndo => UndoCount > 0;
+        public bool CanUndo
+        {
+            get { return UndoCount > 0; }
+        }
 
         /// <summary>
         /// Gets a value indicating whether there is a command to redo.
         /// </summary>
-        public bool CanRedo => RedoCount > 0;
+        public bool CanRedo
+        {
+            get { return RedoCount > 0; }
+        }
 
         /// <summary>
         /// Executes a command, records it for undo and clears the redo history only after execution succeeds.

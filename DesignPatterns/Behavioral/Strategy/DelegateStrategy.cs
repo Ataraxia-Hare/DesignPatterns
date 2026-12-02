@@ -29,6 +29,9 @@ namespace DesignPatterns.Behavioral
         }
 
         /// <inheritdoc />
-        public TResult Execute(TInput input) => _algorithm(input);
+        public TResult Execute(TInput input)
+        {
+            return _algorithm(input);
+        }
     }
 }

@@ -397,11 +397,20 @@ public class ProxyTests
         {
         }
 
-        public decimal Balance => Invoke(account => account.Balance);
+        public decimal Balance
+        {
+            get { return Invoke(account => account.Balance); }
+        }
 
-        public void Deposit(decimal amount) => Invoke(account => account.Deposit(amount));
+        public void Deposit(decimal amount)
+        {
+            Invoke(account => account.Deposit(amount));
+        }
 
-        public decimal Withdraw(decimal amount) => Invoke(account => account.Withdraw(amount));
+        public decimal Withdraw(decimal amount)
+        {
+            return Invoke(account => account.Withdraw(amount));
+        }
     }
 
     private sealed class RecordingProxy : Proxy<IAccount>, IAccount
@@ -424,11 +433,20 @@ public class ProxyTests
 
         public Exception? ObservedFailure { get; private set; }
 
-        public decimal Balance => Invoke(account => account.Balance);
+        public decimal Balance
+        {
+            get { return Invoke(account => account.Balance); }
+        }
 
-        public void Deposit(decimal amount) => Invoke(account => account.Deposit(amount));
+        public void Deposit(decimal amount)
+        {
+            Invoke(account => account.Deposit(amount));
+        }
 
-        public decimal Withdraw(decimal amount) => Invoke(account => account.Withdraw(amount));
+        public decimal Withdraw(decimal amount)
+        {
+            return Invoke(account => account.Withdraw(amount));
+        }
 
         public TResult InvokeAs<TResult>(Func<IAccount, TResult> operation, string operationName)
         {
@@ -471,22 +489,37 @@ public class ProxyTests
 
     private sealed class CountingProxy : Proxy<IAccount>, IAccount
     {
-        private int _invokingCalls;
         private int _invokedCalls;
+        private int _invokingCalls;
 
         public CountingProxy(IAccount account) : base(account)
         {
         }
 
-        public int InvokingCalls => Volatile.Read(ref _invokingCalls);
+        public int InvokingCalls
+        {
+            get { return Volatile.Read(ref _invokingCalls); }
+        }
 
-        public int InvokedCalls => Volatile.Read(ref _invokedCalls);
+        public int InvokedCalls
+        {
+            get { return Volatile.Read(ref _invokedCalls); }
+        }
 
-        public decimal Balance => Invoke(account => account.Balance);
+        public decimal Balance
+        {
+            get { return Invoke(account => account.Balance); }
+        }
 
-        public void Deposit(decimal amount) => Invoke(account => account.Deposit(amount));
+        public void Deposit(decimal amount)
+        {
+            Invoke(account => account.Deposit(amount));
+        }
 
-        public decimal Withdraw(decimal amount) => Invoke(account => account.Withdraw(amount));
+        public decimal Withdraw(decimal amount)
+        {
+            return Invoke(account => account.Withdraw(amount));
+        }
 
         protected override void OnInvoking(string operationName)
         {

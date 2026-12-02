@@ -190,7 +190,10 @@ public class CompositeExtensionsTests
 
         public List<INode> Members { get; } = [];
 
-        public IReadOnlyList<INode> Children => Members;
+        public IReadOnlyList<INode> Children
+        {
+            get { return Members; }
+        }
 
         public string Name { get; }
     }

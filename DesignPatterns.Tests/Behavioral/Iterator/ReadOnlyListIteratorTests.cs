@@ -228,21 +228,31 @@ public class ReadOnlyListIteratorTests
     {
         public bool IsDisposed { get; private set; }
 
-        public void Dispose() => IsDisposed = true;
+        public void Dispose()
+        {
+            IsDisposed = true;
+        }
     }
 
     private sealed class DisposableList<T> : List<T>, IDisposable
     {
         public bool IsDisposed { get; private set; }
 
-        public void Dispose() => IsDisposed = true;
+        public void Dispose()
+        {
+            IsDisposed = true;
+        }
     }
 
     private sealed class FailingList : IReadOnlyList<int>
     {
         public int IndexReads { get; private set; }
         public Exception? Failure { get; set; }
-        public int Count => 2;
+
+        public int Count
+        {
+            get { return 2; }
+        }
 
         public int this[int index]
         {
@@ -258,8 +268,14 @@ public class ReadOnlyListIteratorTests
             }
         }
 
-        public IEnumerator<int> GetEnumerator() => throw new NotSupportedException();
+        public IEnumerator<int> GetEnumerator()
+        {
+            throw new NotSupportedException();
+        }
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
     }
 }

@@ -25,8 +25,10 @@ public static class MediatorSample
         PrintState("Second dialog", new LoginDialog());
     }
 
-    private static void PrintState(string step, LoginDialog dialog) =>
+    private static void PrintState(string step, LoginDialog dialog)
+    {
         Console.WriteLine($"{step}: submit enabled = {dialog.Submit.IsEnabled}; status = {dialog.Status}");
+    }
 
     private enum DialogEvent
     {

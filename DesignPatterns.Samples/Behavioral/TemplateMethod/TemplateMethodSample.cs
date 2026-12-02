@@ -82,6 +82,9 @@ public static class TemplateMethodSample
 
     private sealed class NormalizeKey : TemplateMethod<string, string>
     {
-        protected override string ExecuteCore(string input) => input.Trim().ToUpperInvariant();
+        protected override string ExecuteCore(string input)
+        {
+            return input.Trim().ToUpperInvariant();
+        }
     }
 }

@@ -358,7 +358,10 @@ public class PrototypeTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
     }
 
     private sealed class ShallowDocument : Prototype<ShallowDocument>
@@ -435,7 +438,10 @@ public class PrototypeTests
     {
         private static int _onClonedCalls;
 
-        public static int OnClonedCalls => Volatile.Read(ref _onClonedCalls);
+        public static int OnClonedCalls
+        {
+            get { return Volatile.Read(ref _onClonedCalls); }
+        }
 
         protected override void OnCloned(OnClonedCountingPrototype source)
         {
@@ -447,7 +453,10 @@ public class PrototypeTests
     {
         private static int _onClonedCalls;
 
-        public static int OnClonedCalls => Volatile.Read(ref _onClonedCalls);
+        public static int OnClonedCalls
+        {
+            get { return Volatile.Read(ref _onClonedCalls); }
+        }
 
         public int Value { get; set; }
 

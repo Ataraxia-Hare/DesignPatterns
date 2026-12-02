@@ -121,6 +121,9 @@ public class StateTests
             _handle = handle;
         }
 
-        protected override void OnHandle(TContext context) => _handle(context);
+        protected override void OnHandle(TContext context)
+        {
+            _handle(context);
+        }
     }
 }

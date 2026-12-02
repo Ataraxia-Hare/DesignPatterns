@@ -175,11 +175,17 @@ public class ColleagueTests
         {
         }
 
-        public IMediator<ValueChanged> CurrentMediator => Mediator;
+        public IMediator<ValueChanged> CurrentMediator
+        {
+            get { return Mediator; }
+        }
 
         public int Value { get; private set; }
 
-        public void Report(ValueChanged notification) => Notify(notification);
+        public void Report(ValueChanged notification)
+        {
+            Notify(notification);
+        }
 
         public void ChangeValue(int value)
         {
@@ -187,6 +193,9 @@ public class ColleagueTests
             Notify(new ValueChanged(value));
         }
 
-        public void ApplyValue(int value) => Value = value;
+        public void ApplyValue(int value)
+        {
+            Value = value;
+        }
     }
 }

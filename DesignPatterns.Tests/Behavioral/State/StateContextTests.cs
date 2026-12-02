@@ -287,15 +287,24 @@ public class StateContextTests
         {
         }
 
-        public IState<RequestContext> State => CurrentState;
+        public IState<RequestContext> State
+        {
+            get { return CurrentState; }
+        }
 
         public IState<RequestContext>? NextState { get; init; }
 
         public int Value { get; set; }
 
-        public void TransitionTo(IState<RequestContext> state) => ChangeState(state);
+        public void TransitionTo(IState<RequestContext> state)
+        {
+            ChangeState(state);
+        }
 
-        public void Request() => CurrentState.Handle(this);
+        public void Request()
+        {
+            CurrentState.Handle(this);
+        }
     }
 
     private sealed class CallbackState : State<RequestContext>
@@ -307,7 +316,10 @@ public class StateContextTests
             _handle = handle;
         }
 
-        protected override void OnHandle(RequestContext context) => _handle(context);
+        protected override void OnHandle(RequestContext context)
+        {
+            _handle(context);
+        }
     }
 
     private sealed class DirectState : IState<RequestContext>
@@ -319,16 +331,28 @@ public class StateContextTests
             _handle = handle;
         }
 
-        public void Handle(RequestContext context) => _handle(context);
+        public void Handle(RequestContext context)
+        {
+            _handle(context);
+        }
     }
 
     private sealed class EqualState : IState<RequestContext>
     {
-        public void Handle(RequestContext context) => context.Value++;
+        public void Handle(RequestContext context)
+        {
+            context.Value++;
+        }
 
-        public override bool Equals(object? obj) => obj is EqualState;
+        public override bool Equals(object? obj)
+        {
+            return obj is EqualState;
+        }
 
-        public override int GetHashCode() => 0;
+        public override int GetHashCode()
+        {
+            return 0;
+        }
     }
 
     private interface ITextState
@@ -342,18 +366,30 @@ public class StateContextTests
         {
         }
 
-        public string Format(string text) => CurrentState.Format(text);
+        public string Format(string text)
+        {
+            return CurrentState.Format(text);
+        }
 
-        public void TransitionTo(ITextState state) => ChangeState(state);
+        public void TransitionTo(ITextState state)
+        {
+            ChangeState(state);
+        }
     }
 
     private sealed class UpperCaseState : ITextState
     {
-        public string Format(string text) => text.ToUpperInvariant();
+        public string Format(string text)
+        {
+            return text.ToUpperInvariant();
+        }
     }
 
     private sealed class LowerCaseState : ITextState
     {
-        public string Format(string text) => text.ToLowerInvariant();
+        public string Format(string text)
+        {
+            return text.ToLowerInvariant();
+        }
     }
 }

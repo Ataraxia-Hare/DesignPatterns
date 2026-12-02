@@ -50,13 +50,16 @@ public static class TreeIteratorSample
             _root = root;
         }
 
-        public override IEnumerator<TreeNode> CreateIterator() => new DepthFirstIterator(_root);
+        public override IEnumerator<TreeNode> CreateIterator()
+        {
+            return new DepthFirstIterator(_root);
+        }
     }
 
     private sealed class DepthFirstIterator : Iterator<TreeNode>
     {
-        private readonly TreeNode _root;
         private readonly Stack<TreeNode> _pending = new();
+        private readonly TreeNode _root;
 
         public DepthFirstIterator(TreeNode root)
         {

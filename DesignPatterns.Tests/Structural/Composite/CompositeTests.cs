@@ -783,7 +783,10 @@ public class CompositeTests
         return current;
     }
 
-    private static string[] NamesOf(IEnumerable<IItem> items) => items.Select(item => item.Name).ToArray();
+    private static string[] NamesOf(IEnumerable<IItem> items)
+    {
+        return items.Select(item => item.Name).ToArray();
+    }
 
     private static void RunConcurrently(Action<int> action)
     {
@@ -847,7 +850,10 @@ public class CompositeTests
 
         public string Name { get; }
 
-        public int Weight => Children.Sum(child => child.Weight);
+        public int Weight
+        {
+            get { return Children.Sum(child => child.Weight); }
+        }
     }
 
     private sealed class RecordingGroup : Group
@@ -894,16 +900,28 @@ public class CompositeTests
         {
         }
 
-        public override bool Equals(object? obj) => true;
+        public override bool Equals(object? obj)
+        {
+            return true;
+        }
 
-        public override int GetHashCode() => 0;
+        public override int GetHashCode()
+        {
+            return 0;
+        }
     }
 
     private sealed class ObjectGroup : Composite<object>, IItem
     {
-        public string Name => "mixed";
+        public string Name
+        {
+            get { return "mixed"; }
+        }
 
-        public int Weight => Children.Count;
+        public int Weight
+        {
+            get { return Children.Count; }
+        }
     }
 
     private sealed class ForeignComposite : IComposite<IItem>, IItem
@@ -915,11 +933,17 @@ public class CompositeTests
 
         public List<IItem> Members { get; } = [];
 
-        public IReadOnlyList<IItem> Children => Members;
+        public IReadOnlyList<IItem> Children
+        {
+            get { return Members; }
+        }
 
         public string Name { get; }
 
-        public int Weight => Members.Sum(member => member.Weight);
+        public int Weight
+        {
+            get { return Members.Sum(member => member.Weight); }
+        }
     }
 
     private sealed class OwnedLeaf : IItem
@@ -933,7 +957,10 @@ public class CompositeTests
 
         public string Name { get; }
 
-        public int Weight => 1;
+        public int Weight
+        {
+            get { return 1; }
+        }
     }
 
     private sealed class SingleParentGroup : Group

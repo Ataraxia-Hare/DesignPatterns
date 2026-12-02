@@ -186,7 +186,10 @@ public class AggregateTests
             _factory = factory;
         }
 
-        public override IEnumerator<T> CreateIterator() => _factory();
+        public override IEnumerator<T> CreateIterator()
+        {
+            return _factory();
+        }
     }
 
     private sealed class TrackingIterator : Iterator<int>

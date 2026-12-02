@@ -68,8 +68,10 @@ public static class InterpreterSample
         {
         }
 
-        public override int Interpret(IReadOnlyDictionary<string, int> context) =>
-            checked(Left.Interpret(context) + Right.Interpret(context));
+        public override int Interpret(IReadOnlyDictionary<string, int> context)
+        {
+            return checked(Left.Interpret(context) + Right.Interpret(context));
+        }
     }
 
     private sealed class MultiplyExpression : BinaryExpression<IReadOnlyDictionary<string, int>, int>
@@ -80,7 +82,9 @@ public static class InterpreterSample
         {
         }
 
-        public override int Interpret(IReadOnlyDictionary<string, int> context) =>
-            checked(Left.Interpret(context) * Right.Interpret(context));
+        public override int Interpret(IReadOnlyDictionary<string, int> context)
+        {
+            return checked(Left.Interpret(context) * Right.Interpret(context));
+        }
     }
 }

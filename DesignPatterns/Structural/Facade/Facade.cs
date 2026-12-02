@@ -43,11 +43,12 @@ namespace DesignPatterns.Structural
     {
         private readonly object _gate = new object();
 
+        private readonly List<IDisposable> _ownedSubsystems = new List<IDisposable>();
+        private readonly List<object> _registeredInstances = new List<object>();
+
         private readonly ConcurrentDictionary<Type, Registration> _registrations =
             new ConcurrentDictionary<Type, Registration>();
 
-        private readonly List<IDisposable> _ownedSubsystems = new List<IDisposable>();
-        private readonly List<object> _registeredInstances = new List<object>();
         private volatile bool _disposed;
 
         /// <summary>
@@ -60,7 +61,10 @@ namespace DesignPatterns.Structural
         /// <summary>
         /// Gets a value indicating whether this facade has been disposed.
         /// </summary>
-        public bool IsDisposed => _disposed;
+        public bool IsDisposed
+        {
+            get { return _disposed; }
+        }
 
         /// <summary>
         /// Disposes the subsystem objects that this facade created. Calling this method more than once has no effect.
@@ -360,8 +364,8 @@ namespace DesignPatterns.Structural
             // Written under the lock and read without it, so the field is volatile to publish the object safely.
             public object? Subsystem
             {
-                get => _subsystem;
-                set => _subsystem = value;
+                get { return _subsystem; }
+                set { _subsystem = value; }
             }
 
             public bool IsCreating { get; set; }

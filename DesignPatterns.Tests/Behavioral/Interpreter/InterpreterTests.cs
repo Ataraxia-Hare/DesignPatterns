@@ -263,7 +263,10 @@ public class InterpreterTests
             _interpret = interpret;
         }
 
-        public TResult Interpret(TContext context) => _interpret(context);
+        public TResult Interpret(TContext context)
+        {
+            return _interpret(context);
+        }
     }
 
     private sealed class SumExpression<TContext> : BinaryExpression<TContext, int>
@@ -272,10 +275,20 @@ public class InterpreterTests
         {
         }
 
-        public IExpression<TContext, int> LeftOperand => Left;
-        public IExpression<TContext, int> RightOperand => Right;
+        public IExpression<TContext, int> LeftOperand
+        {
+            get { return Left; }
+        }
 
-        public override int Interpret(TContext context) => Left.Interpret(context) + Right.Interpret(context);
+        public IExpression<TContext, int> RightOperand
+        {
+            get { return Right; }
+        }
+
+        public override int Interpret(TContext context)
+        {
+            return Left.Interpret(context) + Right.Interpret(context);
+        }
     }
 
     private sealed class ProductExpression<TContext> : BinaryExpression<TContext, int>
@@ -284,7 +297,10 @@ public class InterpreterTests
         {
         }
 
-        public override int Interpret(TContext context) => Left.Interpret(context) * Right.Interpret(context);
+        public override int Interpret(TContext context)
+        {
+            return Left.Interpret(context) * Right.Interpret(context);
+        }
     }
 
     private sealed class VariableExpression : IExpression<IReadOnlyDictionary<string, int>, int>
@@ -296,7 +312,10 @@ public class InterpreterTests
             _name = name;
         }
 
-        public int Interpret(IReadOnlyDictionary<string, int> context) => context[_name];
+        public int Interpret(IReadOnlyDictionary<string, int> context)
+        {
+            return context[_name];
+        }
     }
 
     private sealed class AndExpression<TContext> : BinaryExpression<TContext, bool>
@@ -305,7 +324,10 @@ public class InterpreterTests
         {
         }
 
-        public override bool Interpret(TContext context) => Left.Interpret(context) && Right.Interpret(context);
+        public override bool Interpret(TContext context)
+        {
+            return Left.Interpret(context) && Right.Interpret(context);
+        }
     }
 
     private sealed class OrExpression<TContext> : BinaryExpression<TContext, bool>
@@ -314,6 +336,9 @@ public class InterpreterTests
         {
         }
 
-        public override bool Interpret(TContext context) => Left.Interpret(context) || Right.Interpret(context);
+        public override bool Interpret(TContext context)
+        {
+            return Left.Interpret(context) || Right.Interpret(context);
+        }
     }
 }

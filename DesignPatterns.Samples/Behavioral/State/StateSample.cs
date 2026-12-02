@@ -24,7 +24,10 @@ public static class StateSample
 
         public int PassageCount { get; private set; }
 
-        public void Pass() => CurrentState.Handle(this);
+        public void Pass()
+        {
+            CurrentState.Handle(this);
+        }
 
         public void InsertCoin()
         {
@@ -32,18 +35,24 @@ public static class StateSample
             Console.WriteLine("Coin accepted.");
         }
 
-        public void RecordPassage() => PassageCount++;
+        public void RecordPassage()
+        {
+            PassageCount++;
+        }
 
-        public void Lock() => ChangeState(LockedState.Instance);
+        public void Lock()
+        {
+            ChangeState(LockedState.Instance);
+        }
     }
 
     private sealed class LockedState : State<Turnstile>
     {
-        public static LockedState Instance { get; } = new();
-
         private LockedState()
         {
         }
+
+        public static LockedState Instance { get; } = new();
 
         protected override void OnHandle(Turnstile context)
         {
@@ -53,11 +62,11 @@ public static class StateSample
 
     private sealed class UnlockedState : State<Turnstile>
     {
-        public static UnlockedState Instance { get; } = new();
-
         private UnlockedState()
         {
         }
+
+        public static UnlockedState Instance { get; } = new();
 
         protected override void OnHandle(Turnstile context)
         {

@@ -27,9 +27,15 @@ public static class CommandSample
     {
         private readonly Queue<ICommand> _commands = new();
 
-        public int Count => _commands.Count;
+        public int Count
+        {
+            get { return _commands.Count; }
+        }
 
-        public void Enqueue(ICommand command) => _commands.Enqueue(command);
+        public void Enqueue(ICommand command)
+        {
+            _commands.Enqueue(command);
+        }
 
         public void ExecuteAll()
         {
@@ -81,7 +87,10 @@ public static class CommandSample
         {
         }
 
-        public override void Execute() => Receiver.SwitchOn();
+        public override void Execute()
+        {
+            Receiver.SwitchOn();
+        }
     }
 
     private sealed class SwitchOffCommand : Command<Light>
@@ -90,7 +99,10 @@ public static class CommandSample
         {
         }
 
-        public override void Execute() => Receiver.SwitchOff();
+        public override void Execute()
+        {
+            Receiver.SwitchOff();
+        }
     }
 
     private sealed class SetBrightnessCommand : Command<Light>
@@ -102,6 +114,9 @@ public static class CommandSample
             _percentage = percentage;
         }
 
-        public override void Execute() => Receiver.SetBrightness(_percentage);
+        public override void Execute()
+        {
+            Receiver.SetBrightness(_percentage);
+        }
     }
 }

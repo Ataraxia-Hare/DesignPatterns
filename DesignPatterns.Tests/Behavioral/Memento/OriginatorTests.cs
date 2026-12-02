@@ -235,9 +235,15 @@ public class OriginatorTests
     {
         public List<string> Items { get; private set; } = [];
 
-        protected override List<string> CaptureState() => [..Items];
+        protected override List<string> CaptureState()
+        {
+            return [..Items];
+        }
 
-        protected override void RestoreState(List<string> state) => Items = [..state];
+        protected override void RestoreState(List<string> state)
+        {
+            Items = [..state];
+        }
     }
 
     private sealed class CustomMemento : IMemento

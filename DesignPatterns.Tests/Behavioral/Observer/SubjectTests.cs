@@ -459,10 +459,14 @@ public class SubjectTests
 
     private sealed class TestSubject<TNotification> : Subject<TNotification> where TNotification : notnull
     {
-        public void Publish(TNotification notification) => Notify(notification);
+        public void Publish(TNotification notification)
+        {
+            Notify(notification);
+        }
     }
 
-    private sealed class CallbackObserver<TNotification> : DesignPatterns.Behavioral.IObserver<TNotification>, IDisposable
+    private sealed class CallbackObserver<TNotification> : DesignPatterns.Behavioral.IObserver<TNotification>,
+        IDisposable
         where TNotification : notnull
     {
         private readonly Action<TNotification> _update;
@@ -474,13 +478,16 @@ public class SubjectTests
 
         public bool IsDisposed { get; private set; }
 
+        public void Dispose()
+        {
+            IsDisposed = true;
+        }
+
         public void Update(TNotification notification)
         {
             var validNotification = notification ?? throw new ArgumentNullException(nameof(notification));
             _update(validNotification);
         }
-
-        public void Dispose() => IsDisposed = true;
     }
 
     private sealed class EqualObserver : DesignPatterns.Behavioral.IObserver<string>
@@ -492,10 +499,19 @@ public class SubjectTests
             _update = update;
         }
 
-        public void Update(string notification) => _update(notification);
+        public void Update(string notification)
+        {
+            _update(notification);
+        }
 
-        public override bool Equals(object? obj) => obj is EqualObserver;
+        public override bool Equals(object? obj)
+        {
+            return obj is EqualObserver;
+        }
 
-        public override int GetHashCode() => 0;
+        public override int GetHashCode()
+        {
+            return 0;
+        }
     }
 }

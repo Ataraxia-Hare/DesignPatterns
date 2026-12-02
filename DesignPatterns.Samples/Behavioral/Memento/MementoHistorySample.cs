@@ -53,7 +53,10 @@ public static class MementoHistorySample
             Cursor = text.Length;
         }
 
-        protected override (string Text, int Cursor) CaptureState() => (Text, Cursor);
+        protected override (string Text, int Cursor) CaptureState()
+        {
+            return (Text, Cursor);
+        }
 
         protected override void RestoreState((string Text, int Cursor) state)
         {

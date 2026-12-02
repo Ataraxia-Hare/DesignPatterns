@@ -32,7 +32,10 @@ namespace DesignPatterns.Behavioral
             return CreateIterator() ?? throw new InvalidOperationException("The aggregate returned a null iterator.");
         }
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
 
         /// <summary>
         /// Creates a new iterator positioned before the first element.

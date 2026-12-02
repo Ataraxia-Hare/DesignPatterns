@@ -68,7 +68,10 @@ public static class AdapterSample
             _celsius = celsius;
         }
 
-        public double ReadCelsius() => _celsius;
+        public double ReadCelsius()
+        {
+            return _celsius;
+        }
     }
 
     // The adaptee: a class of an old library. It reports Fahrenheit and signals a failure with a special value.
@@ -83,7 +86,10 @@ public static class AdapterSample
             _fahrenheit = fahrenheit;
         }
 
-        public double ReadFahrenheit() => _fahrenheit;
+        public double ReadFahrenheit()
+        {
+            return _fahrenheit;
+        }
 
         public void Update(double fahrenheit)
         {

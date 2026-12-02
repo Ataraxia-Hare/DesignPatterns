@@ -5,7 +5,7 @@ using DesignPatterns.Structural;
 namespace DesignPatterns.Tests.Structural;
 
 /// <summary>
-/// Tests for <see cref="WeakFlyweightFactory{TKey, TFlyweight}"/>.
+/// Tests for <see cref="WeakFlyweightFactory{TKey,TFlyweight}"/>.
 /// </summary>
 /// <remarks>
 /// Every test builds its own factory, so the tests are independent of each other and of the execution order.
@@ -334,7 +334,8 @@ public class WeakFlyweightFactoryTests
             Thread.Sleep(10);
         }
 
-        Assert.False(weakReference.TryGetTarget(out _), "The flyweight was not collected after repeated full collections.");
+        Assert.False(weakReference.TryGetTarget(out _),
+            "The flyweight was not collected after repeated full collections.");
     }
 
     private static void AssertRejectsNullKey(Action action)
@@ -400,8 +401,11 @@ public class WeakFlyweightFactoryTests
             Inner = inner;
         }
 
-        public string Name => "composite";
-
         public IShape Inner { get; }
+
+        public string Name
+        {
+            get { return "composite"; }
+        }
     }
 }

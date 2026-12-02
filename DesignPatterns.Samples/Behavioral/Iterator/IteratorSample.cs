@@ -45,8 +45,14 @@ public static class IteratorSample
             _tracks = tracks;
         }
 
-        public override IEnumerator<string> CreateIterator() => new ReadOnlyListIterator<string>(_tracks);
+        public override IEnumerator<string> CreateIterator()
+        {
+            return new ReadOnlyListIterator<string>(_tracks);
+        }
 
-        public IEnumerator<string> CreateReverseIterator() => new ReadOnlyListIterator<string>(_tracks, reverse: true);
+        public IEnumerator<string> CreateReverseIterator()
+        {
+            return new ReadOnlyListIterator<string>(_tracks, reverse: true);
+        }
     }
 }

@@ -59,7 +59,10 @@ namespace DesignPatterns.Structural
         /// Gets the implementor that this abstraction currently delegates its primitive operations to. It is never
         /// <see langword="null"/> and changes only when <see cref="SwitchImplementor"/> publishes a new implementor.
         /// </summary>
-        protected TImplementor Implementor => Volatile.Read(ref _implementor);
+        protected TImplementor Implementor
+        {
+            get { return Volatile.Read(ref _implementor); }
+        }
 
         /// <summary>
         /// Replaces the current implementor with the specified one. <see cref="OnSwitching"/> is called first; the new

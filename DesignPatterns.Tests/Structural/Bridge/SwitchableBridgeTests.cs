@@ -521,11 +521,20 @@ public class SwitchableBridgeTests
             _name = name;
         }
 
-        public IReadOnlyCollection<string> Messages => _messages;
+        public IReadOnlyCollection<string> Messages
+        {
+            get { return _messages; }
+        }
 
-        public void Write(string message) => _messages.Enqueue(message);
+        public void Write(string message)
+        {
+            _messages.Enqueue(message);
+        }
 
-        public override string ToString() => _name;
+        public override string ToString()
+        {
+            return _name;
+        }
     }
 
     private sealed class Logger : SwitchableBridge<ISink>
@@ -537,9 +546,15 @@ public class SwitchableBridgeTests
         {
         }
 
-        public ISink CurrentSink => Implementor;
+        public ISink CurrentSink
+        {
+            get { return Implementor; }
+        }
 
-        public int LoggedCount => Volatile.Read(ref _loggedCount);
+        public int LoggedCount
+        {
+            get { return Volatile.Read(ref _loggedCount); }
+        }
 
         public List<(ISink Old, ISink New)> SwitchingCalls { get; } = [];
 
@@ -552,7 +567,10 @@ public class SwitchableBridgeTests
             sink.Write(message);
         }
 
-        public void UseSink(ISink sink) => SwitchImplementor(sink);
+        public void UseSink(ISink sink)
+        {
+            SwitchImplementor(sink);
+        }
 
         protected override void OnSwitching(ISink oldImplementor, ISink newImplementor)
         {

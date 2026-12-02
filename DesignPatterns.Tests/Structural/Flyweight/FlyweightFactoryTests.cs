@@ -382,6 +382,9 @@ public class FlyweightFactoryTests
 
         public IShape Inner { get; }
 
-        public string Name => "composite";
+        public string Name
+        {
+            get { return "composite"; }
+        }
     }
 }

@@ -294,7 +294,10 @@ public class VirtualProxyTests
             _log = log;
         }
 
-        public string Name => CounterProxy.CounterName;
+        public string Name
+        {
+            get { return CounterProxy.CounterName; }
+        }
 
         public int Id { get; }
 
@@ -323,13 +326,25 @@ public class VirtualProxyTests
 
         public Exception? ObservedFailure { get; private set; }
 
-        public int CreateCalls => Volatile.Read(ref _createCalls);
+        public int CreateCalls
+        {
+            get { return Volatile.Read(ref _createCalls); }
+        }
 
-        public string Name => CounterName;
+        public string Name
+        {
+            get { return CounterName; }
+        }
 
-        public int Id => Invoke(counter => counter.Id);
+        public int Id
+        {
+            get { return Invoke(counter => counter.Id); }
+        }
 
-        public int Increment() => Invoke(counter => counter.Increment());
+        public int Increment()
+        {
+            return Invoke(counter => counter.Increment());
+        }
 
         protected override ICounter CreateSubject()
         {

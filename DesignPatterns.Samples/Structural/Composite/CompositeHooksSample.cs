@@ -59,7 +59,7 @@ public static class CompositeHooksSample
 
         public int Size
         {
-            get => _size;
+            get { return _size; }
             set
             {
                 if (_size != value)
@@ -72,7 +72,10 @@ public static class CompositeHooksSample
 
         public Folder? Parent { get; set; }
 
-        public string FullPath => Parent == null ? Name : $"{Parent.FullPath}/{Name}";
+        public string FullPath
+        {
+            get { return Parent == null ? Name : $"{Parent.FullPath}/{Name}"; }
+        }
     }
 
     private sealed class Folder : Composite<IFileSystemItem>, IFileSystemItem
@@ -82,6 +85,11 @@ public static class CompositeHooksSample
         public Folder(string name)
         {
             Name = name;
+        }
+
+        public bool IsSizeCached
+        {
+            get { return _cachedSize.HasValue; }
         }
 
         public string Name { get; }
@@ -101,9 +109,10 @@ public static class CompositeHooksSample
             }
         }
 
-        public bool IsSizeCached => _cachedSize.HasValue;
-
-        public string FullPath => Parent == null ? Name : $"{Parent.FullPath}/{Name}";
+        public string FullPath
+        {
+            get { return Parent == null ? Name : $"{Parent.FullPath}/{Name}"; }
+        }
 
         public void InvalidateSize()
         {

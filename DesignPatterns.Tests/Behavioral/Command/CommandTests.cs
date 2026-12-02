@@ -173,7 +173,10 @@ public class CommandTests
     {
         public string Text { get; set; } = string.Empty;
 
-        public void Append(string text) => Text += text;
+        public void Append(string text)
+        {
+            Text += text;
+        }
     }
 
     private sealed class FailingBuffer : ITextBuffer
@@ -185,7 +188,10 @@ public class CommandTests
             _exception = exception;
         }
 
-        public void Append(string text) => throw _exception;
+        public void Append(string text)
+        {
+            throw _exception;
+        }
     }
 
     private sealed class AppendCommand : Command<ITextBuffer>
@@ -197,9 +203,15 @@ public class CommandTests
             _text = text;
         }
 
-        public ITextBuffer CurrentReceiver => Receiver;
+        public ITextBuffer CurrentReceiver
+        {
+            get { return Receiver; }
+        }
 
-        public override void Execute() => Receiver.Append(_text);
+        public override void Execute()
+        {
+            Receiver.Append(_text);
+        }
     }
 
     private sealed class ReplaceCommand : IUndoableCommand
@@ -220,6 +232,9 @@ public class CommandTests
             _receiver.Text = _text;
         }
 
-        public void Undo() => _receiver.Text = _previousText;
+        public void Undo()
+        {
+            _receiver.Text = _previousText;
+        }
     }
 }

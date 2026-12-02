@@ -29,8 +29,8 @@ namespace DesignPatterns.Behavioral
     public sealed class MementoHistory
     {
         private readonly IOriginator _originator;
-        private readonly Stack<IMemento> _undoMementos = new Stack<IMemento>();
         private readonly Stack<IMemento> _redoMementos = new Stack<IMemento>();
+        private readonly Stack<IMemento> _undoMementos = new Stack<IMemento>();
         private bool _isChanging;
 
         /// <summary>
@@ -46,22 +46,34 @@ namespace DesignPatterns.Behavioral
         /// <summary>
         /// Gets the number of saved states that can be restored by undo.
         /// </summary>
-        public int UndoCount => _undoMementos.Count;
+        public int UndoCount
+        {
+            get { return _undoMementos.Count; }
+        }
 
         /// <summary>
         /// Gets the number of undone states that can be restored by redo.
         /// </summary>
-        public int RedoCount => _redoMementos.Count;
+        public int RedoCount
+        {
+            get { return _redoMementos.Count; }
+        }
 
         /// <summary>
         /// Gets a value indicating whether there is a saved state to undo to.
         /// </summary>
-        public bool CanUndo => UndoCount > 0;
+        public bool CanUndo
+        {
+            get { return UndoCount > 0; }
+        }
 
         /// <summary>
         /// Gets a value indicating whether there is an undone state to redo to.
         /// </summary>
-        public bool CanRedo => RedoCount > 0;
+        public bool CanRedo
+        {
+            get { return RedoCount > 0; }
+        }
 
         /// <summary>
         /// Captures the current state for undo and clears redo history only after capture succeeds.

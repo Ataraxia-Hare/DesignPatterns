@@ -106,7 +106,10 @@ public class SingletonTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
     }
 
     private sealed class RepeatedAccessSingleton : Singleton<RepeatedAccessSingleton>
@@ -118,7 +121,10 @@ public class SingletonTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
     }
 
     private sealed class FirstIndependentSingleton : Singleton<FirstIndependentSingleton>
@@ -153,7 +159,10 @@ public class SingletonTests
     {
         private static int _onCreateCalls;
 
-        public static int OnCreateCalls => Volatile.Read(ref _onCreateCalls);
+        public static int OnCreateCalls
+        {
+            get { return Volatile.Read(ref _onCreateCalls); }
+        }
 
         protected override void OnCreate()
         {
@@ -165,7 +174,10 @@ public class SingletonTests
     {
         private static int _onCreateCalls;
 
-        public static int OnCreateCalls => Volatile.Read(ref _onCreateCalls);
+        public static int OnCreateCalls
+        {
+            get { return Volatile.Read(ref _onCreateCalls); }
+        }
 
         public bool IsInitialized { get; private set; }
 

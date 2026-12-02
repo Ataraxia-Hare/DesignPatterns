@@ -272,7 +272,10 @@ public class StrategyContextTests
 
         public bool IsDisposed { get; private set; }
 
-        public void Dispose() => IsDisposed = true;
+        public void Dispose()
+        {
+            IsDisposed = true;
+        }
 
         public int Execute(int input)
         {

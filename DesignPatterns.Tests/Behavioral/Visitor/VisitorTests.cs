@@ -262,7 +262,10 @@ public class VisitorTests
 
         public int Value { get; }
 
-        protected override void OnAccept(IElementVisitor visitor) => visitor.Visit(this);
+        protected override void OnAccept(IElementVisitor visitor)
+        {
+            visitor.Visit(this);
+        }
     }
 
     private sealed class TextElement : Element
@@ -274,7 +277,10 @@ public class VisitorTests
 
         public string Text { get; }
 
-        protected override void OnAccept(IElementVisitor visitor) => visitor.Visit(this);
+        protected override void OnAccept(IElementVisitor visitor)
+        {
+            visitor.Visit(this);
+        }
     }
 
     private sealed class ProbeElement : Visitable<IElementVisitor>

@@ -44,7 +44,10 @@ public static class VisitorSample
 
         public int Radius { get; }
 
-        protected override void OnAccept(IShapeVisitor visitor) => visitor.Visit(this);
+        protected override void OnAccept(IShapeVisitor visitor)
+        {
+            visitor.Visit(this);
+        }
     }
 
     private sealed class Rectangle : Visitable<IShapeVisitor>
@@ -61,7 +64,10 @@ public static class VisitorSample
 
         public int Height { get; }
 
-        protected override void OnAccept(IShapeVisitor visitor) => visitor.Visit(this);
+        protected override void OnAccept(IShapeVisitor visitor)
+        {
+            visitor.Visit(this);
+        }
     }
 
     private sealed class DescriptionVisitor : IShapeVisitor

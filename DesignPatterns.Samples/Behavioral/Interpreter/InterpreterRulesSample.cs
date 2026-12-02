@@ -41,8 +41,8 @@ public static class InterpreterRulesSample
 
     private sealed class FactExpression : IExpression<AccessContext, bool>
     {
-        private readonly string _name;
         private readonly Func<AccessContext, bool> _evaluate;
+        private readonly string _name;
 
         public FactExpression(string name, Func<AccessContext, bool> evaluate)
         {
@@ -66,7 +66,10 @@ public static class InterpreterRulesSample
         {
         }
 
-        public override bool Interpret(AccessContext context) => Left.Interpret(context) && Right.Interpret(context);
+        public override bool Interpret(AccessContext context)
+        {
+            return Left.Interpret(context) && Right.Interpret(context);
+        }
     }
 
     private sealed class OrExpression : BinaryExpression<AccessContext, bool>
@@ -76,6 +79,9 @@ public static class InterpreterRulesSample
         {
         }
 
-        public override bool Interpret(AccessContext context) => Left.Interpret(context) || Right.Interpret(context);
+        public override bool Interpret(AccessContext context)
+        {
+            return Left.Interpret(context) || Right.Interpret(context);
+        }
     }
 }

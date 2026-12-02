@@ -73,8 +73,8 @@ public static class ProxySample
 
     private sealed class AuditedDocumentRepository : Proxy<IDocumentRepository>, IDocumentRepository
     {
-        private readonly string _user;
         private readonly bool _canEdit;
+        private readonly string _user;
 
         public AuditedDocumentRepository(IDocumentRepository repository, string user, bool canEdit) : base(repository)
         {
@@ -82,9 +82,15 @@ public static class ProxySample
             _canEdit = canEdit;
         }
 
-        public string Load(string name) => Invoke(repository => repository.Load(name));
+        public string Load(string name)
+        {
+            return Invoke(repository => repository.Load(name));
+        }
 
-        public void Save(string name, string content) => Invoke(repository => repository.Save(name, content));
+        public void Save(string name, string content)
+        {
+            Invoke(repository => repository.Save(name, content));
+        }
 
         protected override void OnInvoking(string operationName)
         {

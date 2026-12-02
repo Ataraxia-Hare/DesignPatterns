@@ -234,16 +234,28 @@ public class BridgeTests
 
     private sealed class PlainRenderer : IRenderer
     {
-        public string RenderTitle(string text) => text.ToUpperInvariant();
+        public string RenderTitle(string text)
+        {
+            return text.ToUpperInvariant();
+        }
 
-        public string RenderLine(string text) => text;
+        public string RenderLine(string text)
+        {
+            return text;
+        }
     }
 
     private sealed class MarkdownRenderer : IRenderer
     {
-        public string RenderTitle(string text) => $"# {text}";
+        public string RenderTitle(string text)
+        {
+            return $"# {text}";
+        }
 
-        public string RenderLine(string text) => $"- {text}";
+        public string RenderLine(string text)
+        {
+            return $"- {text}";
+        }
     }
 
     private sealed class RecordingRenderer : IRenderer
@@ -270,7 +282,10 @@ public class BridgeTests
         {
         }
 
-        public IRenderer CurrentRenderer => Implementor;
+        public IRenderer CurrentRenderer
+        {
+            get { return Implementor; }
+        }
 
         public virtual string Render(string title, params string[] lines)
         {

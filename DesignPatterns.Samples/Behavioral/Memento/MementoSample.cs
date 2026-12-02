@@ -34,8 +34,14 @@ public static class MementoSample
     {
         public List<string> Tasks { get; private set; } = [];
 
-        protected override List<string> CaptureState() => [..Tasks];
+        protected override List<string> CaptureState()
+        {
+            return [..Tasks];
+        }
 
-        protected override void RestoreState(List<string> state) => Tasks = [..state];
+        protected override void RestoreState(List<string> state)
+        {
+            Tasks = [..state];
+        }
     }
 }

@@ -144,7 +144,10 @@ public class ThreadSafeSingletonTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
     }
 
     private sealed class RepeatedAccessSingleton : ThreadSafeSingleton<RepeatedAccessSingleton>
@@ -156,7 +159,10 @@ public class ThreadSafeSingletonTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
     }
 
     private sealed class OnCreateSingleton : ThreadSafeSingleton<OnCreateSingleton>
@@ -169,7 +175,10 @@ public class ThreadSafeSingletonTests
             _constructed = true;
         }
 
-        public static int OnCreateCalls => Volatile.Read(ref _onCreateCalls);
+        public static int OnCreateCalls
+        {
+            get { return Volatile.Read(ref _onCreateCalls); }
+        }
 
         public bool WasConstructedBeforeOnCreate { get; private set; }
 
@@ -193,9 +202,15 @@ public class ThreadSafeSingletonTests
             Thread.Sleep(50);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
 
-        public static int OnCreateCalls => Volatile.Read(ref _onCreateCalls);
+        public static int OnCreateCalls
+        {
+            get { return Volatile.Read(ref _onCreateCalls); }
+        }
 
         public bool IsInitialized { get; private set; }
 
@@ -234,7 +249,10 @@ public class ThreadSafeSingletonTests
             Interlocked.Increment(ref _constructorCalls);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
 
         protected override void OnCreate()
         {

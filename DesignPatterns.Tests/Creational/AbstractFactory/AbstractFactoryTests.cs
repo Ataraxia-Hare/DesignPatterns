@@ -321,7 +321,10 @@ public class AbstractFactoryTests
             });
         }
 
-        public int CreatorCalls => Volatile.Read(ref _creatorCalls);
+        public int CreatorCalls
+        {
+            get { return Volatile.Read(ref _creatorCalls); }
+        }
     }
 
     private sealed class NullProductFactory : AbstractFactory

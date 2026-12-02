@@ -53,7 +53,10 @@ public static class ThreadSafeSingletonSample
             Thread.Sleep(100);
         }
 
-        public static int ConstructorCalls => Volatile.Read(ref _constructorCalls);
+        public static int ConstructorCalls
+        {
+            get { return Volatile.Read(ref _constructorCalls); }
+        }
 
         protected override void OnCreate()
         {

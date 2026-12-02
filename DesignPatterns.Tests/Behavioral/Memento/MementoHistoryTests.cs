@@ -255,7 +255,12 @@ public class MementoHistoryTests
     {
         var (originator, history) = CreateBranchedHistory();
         var observations = new List<(int Undo, int Redo, bool CanUndo, bool CanRedo)>();
-        void Observe() => observations.Add((history.UndoCount, history.RedoCount, history.CanUndo, history.CanRedo));
+
+        void Observe()
+        {
+            observations.Add((history.UndoCount, history.RedoCount, history.CanUndo, history.CanRedo));
+        }
+
         originator.CaptureAction = Observe;
         originator.RestoreAction = _ => Observe();
 
@@ -296,7 +301,12 @@ public class MementoHistoryTests
         string operation, bool duringRestore, string nestedOperation)
     {
         var (originator, history) = CreateBranchedHistory();
-        void Reenter() => ChangeHistory(history, nestedOperation);
+
+        void Reenter()
+        {
+            ChangeHistory(history, nestedOperation);
+        }
+
         if (duringRestore)
         {
             originator.RestoreAction = _ => Reenter();
@@ -471,8 +481,14 @@ public class MementoHistoryTests
     {
         public string Text { get; set; } = string.Empty;
 
-        protected override string CaptureState() => Text;
+        protected override string CaptureState()
+        {
+            return Text;
+        }
 
-        protected override void RestoreState(string state) => Text = state;
+        protected override void RestoreState(string state)
+        {
+            Text = state;
+        }
     }
 }

@@ -27,6 +27,9 @@ namespace DesignPatterns.Behavioral
         public TResult Value { get; }
 
         /// <inheritdoc />
-        public TResult Interpret(TContext context) => Value;
+        public TResult Interpret(TContext context)
+        {
+            return Value;
+        }
     }
 }

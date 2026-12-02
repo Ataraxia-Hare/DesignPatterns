@@ -35,7 +35,10 @@ namespace DesignPatterns.Behavioral
         /// <summary>
         /// Gets the current number of registered observer instances, including changes made during callbacks.
         /// </summary>
-        public int ObserverCount => _observers.Count;
+        public int ObserverCount
+        {
+            get { return _observers.Count; }
+        }
 
         /// <summary>
         /// Attaches an observer once, by reference identity, without sending a notification.

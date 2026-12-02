@@ -234,7 +234,12 @@ public class CommandHistoryTests
     {
         var history = new CommandHistory();
         var observations = new List<(int Undo, int Redo, bool CanUndo, bool CanRedo)>();
-        void Observe() => observations.Add((history.UndoCount, history.RedoCount, history.CanUndo, history.CanRedo));
+
+        void Observe()
+        {
+            observations.Add((history.UndoCount, history.RedoCount, history.CanUndo, history.CanRedo));
+        }
+
         var command = new CallbackCommand(Observe, Observe);
         PrepareOperation(history, operation, command);
         observations.Clear();
@@ -421,8 +426,14 @@ public class CommandHistoryTests
 
         public Action UndoAction { get; set; }
 
-        public void Execute() => ExecuteAction();
+        public void Execute()
+        {
+            ExecuteAction();
+        }
 
-        public void Undo() => UndoAction();
+        public void Undo()
+        {
+            UndoAction();
+        }
     }
 }

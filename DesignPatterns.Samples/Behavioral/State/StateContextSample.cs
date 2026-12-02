@@ -37,26 +37,44 @@ public static class StateContextSample
         {
         }
 
-        public string StateName => CurrentState.Name;
+        public string StateName
+        {
+            get { return CurrentState.Name; }
+        }
 
-        public void TogglePlayback() => CurrentState.TogglePlayback(this);
+        public void TogglePlayback()
+        {
+            CurrentState.TogglePlayback(this);
+        }
 
-        public void Stop() => CurrentState.Stop(this);
+        public void Stop()
+        {
+            CurrentState.Stop(this);
+        }
 
-        public void TransitionTo(IPlaybackState state) => ChangeState(state);
+        public void TransitionTo(IPlaybackState state)
+        {
+            ChangeState(state);
+        }
     }
 
     private sealed class StoppedState : IPlaybackState
     {
-        public static StoppedState Instance { get; } = new();
-
         private StoppedState()
         {
         }
 
-        public string Name => "Stopped";
+        public static StoppedState Instance { get; } = new();
 
-        public void TogglePlayback(Player player) => player.TransitionTo(PlayingState.Instance);
+        public string Name
+        {
+            get { return "Stopped"; }
+        }
+
+        public void TogglePlayback(Player player)
+        {
+            player.TransitionTo(PlayingState.Instance);
+        }
 
         public void Stop(Player player)
         {
@@ -66,31 +84,49 @@ public static class StateContextSample
 
     private sealed class PlayingState : IPlaybackState
     {
-        public static PlayingState Instance { get; } = new();
-
         private PlayingState()
         {
         }
 
-        public string Name => "Playing";
+        public static PlayingState Instance { get; } = new();
 
-        public void TogglePlayback(Player player) => player.TransitionTo(PausedState.Instance);
+        public string Name
+        {
+            get { return "Playing"; }
+        }
 
-        public void Stop(Player player) => player.TransitionTo(StoppedState.Instance);
+        public void TogglePlayback(Player player)
+        {
+            player.TransitionTo(PausedState.Instance);
+        }
+
+        public void Stop(Player player)
+        {
+            player.TransitionTo(StoppedState.Instance);
+        }
     }
 
     private sealed class PausedState : IPlaybackState
     {
-        public static PausedState Instance { get; } = new();
-
         private PausedState()
         {
         }
 
-        public string Name => "Paused";
+        public static PausedState Instance { get; } = new();
 
-        public void TogglePlayback(Player player) => player.TransitionTo(PlayingState.Instance);
+        public string Name
+        {
+            get { return "Paused"; }
+        }
 
-        public void Stop(Player player) => player.TransitionTo(StoppedState.Instance);
+        public void TogglePlayback(Player player)
+        {
+            player.TransitionTo(PlayingState.Instance);
+        }
+
+        public void Stop(Player player)
+        {
+            player.TransitionTo(StoppedState.Instance);
+        }
     }
 }
