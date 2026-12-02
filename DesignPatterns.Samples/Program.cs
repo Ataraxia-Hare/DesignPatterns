@@ -40,6 +40,8 @@ internal class Program
         TemplateMethodSample.Run();
         MementoSample.Run();
         MementoHistorySample.Run();
+        IteratorSample.Run();
+        TreeIteratorSample.Run();
         MediatorSample.Run();
         InterpreterSample.Run();
         InterpreterRulesSample.Run();

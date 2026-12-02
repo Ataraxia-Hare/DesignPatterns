@@ -11,7 +11,8 @@ namespace DesignPatterns.Behavioral
     /// The list is retained, not copied, owned or disposed. Its elements are returned as supplied, including nulls
     /// and duplicates. Read-only access does not imply immutable storage: callers must not modify the underlying list
     /// during traversal. Changes between completed traversals are visible after <see cref="Iterator{T}.Reset"/>.
-    /// Each move takes constant time and the iterator uses constant additional space. Instances are not thread-safe.
+    /// Each move performs at most one index lookup and the iterator uses constant additional space. The cost of a
+    /// move depends on the list's count and indexer implementations. Instances are not thread-safe.
     /// </remarks>
     public sealed class ReadOnlyListIterator<T> : Iterator<T>
     {

@@ -13,6 +13,8 @@ For a fixed algorithm with customizable steps, see [Template Method: shared repo
 
 For state checkpoints, see [Memento: opaque snapshots and text editing history](DesignPatterns.Samples/Behavioral/Memento/README.md), its [implementation](DesignPatterns/Behavioral/Memento/), and its [unit tests](DesignPatterns.Tests/Behavioral/Memento/).
 
+For collection traversal, see [Iterator: independent playlist cursors and depth-first tree traversal](DesignPatterns.Samples/Behavioral/Iterator/README.md), its [implementation](DesignPatterns/Behavioral/Iterator/), and its [unit tests](DesignPatterns.Tests/Behavioral/Iterator/).
+
 For peer coordination, see [Mediator: form controls without direct peer dependencies](DesignPatterns.Samples/Behavioral/Mediator/README.md), its [implementation](DesignPatterns/Behavioral/Mediator/), and its [unit tests](DesignPatterns.Tests/Behavioral/Mediator/).
 
 For a small interpreted language, see [Interpreter: arithmetic expressions and short-circuit rules](DesignPatterns.Samples/Behavioral/Interpreter/README.md), its [implementation](DesignPatterns/Behavioral/Interpreter/), and its [unit tests](DesignPatterns.Tests/Behavioral/Interpreter/).
