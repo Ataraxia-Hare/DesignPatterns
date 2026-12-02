@@ -34,6 +34,7 @@ internal class Program
         CompositeSample.Run();
         CompositeHooksSample.Run();
         CompositeTraversalSample.Run();
+        ChainOfResponsibilitySample.Run();
         CommandSample.Run();
         CommandHistorySample.Run();
         ObserverSample.Run();
