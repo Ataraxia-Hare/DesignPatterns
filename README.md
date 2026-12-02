@@ -7,6 +7,8 @@ Browse the [samples by pattern](DesignPatterns.Samples/), or start with [Composi
 
 For a behavioral example, see [Command: queued requests and reversible text edits](DesignPatterns.Samples/Behavioral/Command/README.md), its [implementation](DesignPatterns/Behavioral/Command/), and its [unit tests](DesignPatterns.Tests/Behavioral/Command/).
 
+For state checkpoints, see [Memento: opaque snapshots and text editing history](DesignPatterns.Samples/Behavioral/Memento/README.md), its [implementation](DesignPatterns/Behavioral/Memento/), and its [unit tests](DesignPatterns.Tests/Behavioral/Memento/).
+
 For peer coordination, see [Mediator: form controls without direct peer dependencies](DesignPatterns.Samples/Behavioral/Mediator/README.md), its [implementation](DesignPatterns/Behavioral/Mediator/), and its [unit tests](DesignPatterns.Tests/Behavioral/Mediator/).
 
 For a small interpreted language, see [Interpreter: arithmetic expressions and short-circuit rules](DesignPatterns.Samples/Behavioral/Interpreter/README.md), its [implementation](DesignPatterns/Behavioral/Interpreter/), and its [unit tests](DesignPatterns.Tests/Behavioral/Interpreter/).
