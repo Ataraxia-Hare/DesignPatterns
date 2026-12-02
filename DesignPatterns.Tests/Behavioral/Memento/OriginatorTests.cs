@@ -237,12 +237,12 @@ public class OriginatorTests
 
         protected override List<string> CaptureState()
         {
-            return [..Items];
+            return [.. Items];
         }
 
         protected override void RestoreState(List<string> state)
         {
-            Items = [..state];
+            Items = [.. state];
         }
     }
 
