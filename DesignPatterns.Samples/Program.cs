@@ -42,6 +42,7 @@ internal class Program
         MementoHistorySample.Run();
         IteratorSample.Run();
         TreeIteratorSample.Run();
+        VisitorSample.Run();
         MediatorSample.Run();
         InterpreterSample.Run();
         InterpreterRulesSample.Run();

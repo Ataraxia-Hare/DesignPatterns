@@ -17,4 +17,6 @@ For collection traversal, see [Iterator: independent playlist cursors and depth-
 
 For peer coordination, see [Mediator: form controls without direct peer dependencies](DesignPatterns.Samples/Behavioral/Mediator/README.md), its [implementation](DesignPatterns/Behavioral/Mediator/), and its [unit tests](DesignPatterns.Tests/Behavioral/Mediator/).
 
+For operations on a stable element structure, see [Visitor: shape descriptions and area calculations](DesignPatterns.Samples/Behavioral/Visitor/README.md), its [implementation](DesignPatterns/Behavioral/Visitor/), and its [unit tests](DesignPatterns.Tests/Behavioral/Visitor/).
+
 For a small interpreted language, see [Interpreter: arithmetic expressions and short-circuit rules](DesignPatterns.Samples/Behavioral/Interpreter/README.md), its [implementation](DesignPatterns/Behavioral/Interpreter/), and its [unit tests](DesignPatterns.Tests/Behavioral/Interpreter/).
