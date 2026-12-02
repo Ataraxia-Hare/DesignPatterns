@@ -1,3 +1,4 @@
+using DesignPatterns.Samples.Behavioral;
 using DesignPatterns.Samples.Creational;
 using DesignPatterns.Samples.Structural;
 
@@ -33,5 +34,7 @@ internal class Program
         CompositeSample.Run();
         CompositeHooksSample.Run();
         CompositeTraversalSample.Run();
+        CommandSample.Run();
+        CommandHistorySample.Run();
     }
 }
