@@ -22,3 +22,5 @@ For peer coordination, see [Mediator: form controls without direct peer dependen
 For operations on a stable element structure, see [Visitor: shape descriptions and area calculations](DesignPatterns.Samples/Behavioral/Visitor/README.md), its [implementation](DesignPatterns/Behavioral/Visitor/), and its [unit tests](DesignPatterns.Tests/Behavioral/Visitor/).
 
 For a small interpreted language, see [Interpreter: arithmetic expressions and short-circuit rules](DesignPatterns.Samples/Behavioral/Interpreter/README.md), its [implementation](DesignPatterns/Behavioral/Interpreter/), and its [unit tests](DesignPatterns.Tests/Behavioral/Interpreter/).
+
+For interchangeable algorithms, see [Strategy: shipping quotes and delegate-based discounts](DesignPatterns.Samples/Behavioral/Strategy/README.md), its [implementation](DesignPatterns/Behavioral/Strategy/), and its [unit tests](DesignPatterns.Tests/Behavioral/Strategy/).

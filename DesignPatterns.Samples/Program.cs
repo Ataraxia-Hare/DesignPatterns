@@ -47,5 +47,7 @@ internal class Program
         MediatorSample.Run();
         InterpreterSample.Run();
         InterpreterRulesSample.Run();
+        StrategySample.Run();
+        DelegateStrategySample.Run();
     }
 }
