@@ -9,7 +9,9 @@ namespace DesignPatterns.Structural
     /// <remarks>
     /// These operations use iterative depth-first traversal, so traversing a deep hierarchy does not use the call
     /// stack. Components shared between composites are visited once for each path that reaches them. The hierarchy
-    /// must be acyclic, and modifying it while a traversal is in progress has unspecified results.
+    /// must be acyclic, and modifying it while a traversal is in progress has unspecified results. Each traversal
+    /// descends into nodes that implement <c>IComposite&lt;TComponent&gt;</c> for the requested component type. To
+    /// visit children of unrelated types in a mixed hierarchy, traverse the root as <c>IComposite&lt;object&gt;</c>.
     /// </remarks>
     public static class CompositeExtensions
     {

@@ -97,7 +97,7 @@ Both operations are lazy and iterative, so they do not consume the call stack on
 ## Behavior Notes
 
 - `Children` is an ordered, live, read-only view. Changes must go through the composite's child-management methods.
-- `Add` and `Insert` reject `null`, self-containment and indirect cycles. The same component may otherwise appear multiple times or be shared by multiple composites.
+- `Add` and `Insert` reject `null`, a path back to the receiving composite, or a child whose subtree already contains a cycle. The check runs before insertion hooks, including for children that use a different component type. Sharing an acyclic subtree or adding the same child twice is allowed.
 - `Contains` and `Remove` compare by reference and consider direct children only. `Remove` removes the first matching occurrence.
 - `OnChildAdding` runs before insertion and can reject a child; if it throws, the composite is unchanged. `OnChildAdded` runs after insertion; if it throws, the child remains added. `OnChildRemoved` runs after removal, and a throwing hook does not restore the child.
 - `Clear` removes children one at a time from last to first and calls `OnChildRemoved` after each removal. If a hook throws, children not yet removed remain.
@@ -124,7 +124,7 @@ workspace/ (40 KB)
     Program.cs (15 KB)
     README.md (5 KB)
 Total size: 40 KB
-Cycle rejected: Adding the component would create a cycle, because it is or contains this composite. (Parameter 'child')
+Cycle rejected: Adding the component would make the hierarchy cyclic. (Parameter 'child')
 Size after rejected change: 40 KB
 -- Parent references and cached sizes --
 Initial size: 10 KB (cached: True)

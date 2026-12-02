@@ -14,8 +14,9 @@ namespace DesignPatterns.Structural
     /// cannot support.
     /// <para>
     /// Implementations must guarantee that <see cref="Children"/> is never <see langword="null"/> and that the
-    /// hierarchy is acyclic: a composite must not contain itself, directly or indirectly. The
-    /// <see cref="Composite{TComponent}"/> base class implements this interface and enforces both.
+    /// hierarchy is acyclic: a composite must not contain itself, directly or indirectly.
+    /// <see cref="Composite{TComponent}"/> checks for cycles before attaching a child. A custom implementation must
+    /// preserve this invariant if it later changes its own children.
     /// </para>
     /// </remarks>
     /// <typeparam name="TComponent">

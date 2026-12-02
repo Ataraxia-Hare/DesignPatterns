@@ -284,19 +284,65 @@ public class CompositeTests
     }
 
     /// <summary>
-    /// Verifies that the check for cycles terminates when the added component belongs to a cyclic hierarchy that does
-    /// not involve the composite, which only a custom <c>IComposite</c> can create.
+    /// Verifies that inserting a subtree with an existing cycle is rejected before the insertion hooks run, even
+    /// when the receiving composite is not part of that cycle.
     /// </summary>
     [Fact]
-    public void Add_Terminates_WhenChildIsCustomCompositeThatContainsItself()
+    public void Insert_RejectsCycle_InsideCustomSubtree()
+    {
+        var group = new RecordingGroup("root");
+        var existing = new Leaf("existing");
+        group.Add(existing);
+        group.Calls.Clear();
+        var foreign = new ForeignComposite("foreign");
+        var nested = new ForeignComposite("nested");
+        foreign.Members.Add(nested);
+        nested.Members.Add(foreign);
+
+        Assert.Throws<ArgumentException>("child", () => group.Insert(0, foreign));
+
+        Assert.Same(existing, Assert.Single(group.Children));
+        Assert.Empty(group.Calls);
+    }
+
+    /// <summary>
+    /// Verifies that a component holding children of a wider type is checked for a path back to the receiver.
+    /// </summary>
+    [Fact]
+    public void Add_ChecksForCycles_WhenChildHoldsObjects()
+    {
+        var group = new RecordingGroup("root");
+        var mixed = new ObjectGroup();
+        mixed.Add(new object());
+        group.Add(mixed);
+        Assert.True(group.Remove(mixed));
+
+        mixed.Add(group);
+        group.Calls.Clear();
+        Assert.Throws<ArgumentException>("child", () => group.Add(mixed));
+
+        Assert.Empty(group.Children);
+        Assert.Empty(group.Calls);
+    }
+
+    /// <summary>
+    /// Verifies that revisiting a completed subtree by another path is not a cycle.
+    /// </summary>
+    [Fact]
+    public void Add_AcceptsSubtree_WithSharedDescendants()
     {
         var group = new Group("root");
-        var foreign = new ForeignComposite("foreign");
-        foreign.Members.Add(foreign);
+        var shared = new Group("shared");
+        shared.Add(new Leaf("leaf"));
+        var branch = new Group("branch");
+        branch.Add(shared);
+        var subtree = new Group("subtree");
+        subtree.Add(shared);
+        subtree.Add(branch);
 
-        group.Add(foreign);
+        group.Add(subtree);
 
-        Assert.Same(foreign, Assert.Single(group.Children));
+        Assert.Equal(2, group.Weight);
     }
 
     /// <summary>
@@ -851,6 +897,13 @@ public class CompositeTests
         public override bool Equals(object? obj) => true;
 
         public override int GetHashCode() => 0;
+    }
+
+    private sealed class ObjectGroup : Composite<object>, IItem
+    {
+        public string Name => "mixed";
+
+        public int Weight => Children.Count;
     }
 
     private sealed class ForeignComposite : IComposite<IItem>, IItem

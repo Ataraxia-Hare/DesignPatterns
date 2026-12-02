@@ -23,9 +23,9 @@ namespace DesignPatterns.Structural
     /// know whether a component has children asks whether it is an <see cref="IComposite{TComponent}"/>.
     /// </para>
     /// <para>
-    /// A child can neither be <see langword="null"/> nor a component that is, or contains, the composite it is added
-    /// to, because that would create a cycle. Apart from that, nothing is assumed: the same component can be added
-    /// more than once and shared by several composites. A derived class that needs a stricter structure, for example
+    /// Adding a child must leave the hierarchy acyclic: the child cannot be or contain this composite, and its own
+    /// subtree must be acyclic. A non-null child can otherwise be added more than once and shared by several
+    /// composites. A derived class that needs a stricter structure, for example
     /// components with a single parent, enforces it in <see cref="OnChildAdding"/>. Components are compared by
     /// reference, so <see cref="Contains"/>, <see cref="Remove"/> and the check for cycles ignore any override of
     /// <see cref="object.Equals(object)"/>. The check for cycles visits the whole hierarchy below the added component
@@ -75,7 +75,7 @@ namespace DesignPatterns.Structural
         /// <param name="child">The component to add.</param>
         /// <exception cref="ArgumentNullException"><paramref name="child"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">
-        /// <paramref name="child"/> is this composite or contains it, so adding it would create a cycle.
+        /// <paramref name="child"/> is this composite, contains it, or already contains a cycle.
         /// </exception>
         /// <remarks>
         /// See <see cref="Insert"/> for the order of the checks and the hooks, and for what happens if this method
@@ -99,7 +99,7 @@ namespace DesignPatterns.Structural
         /// <paramref name="index"/> is negative or greater than the number of children.
         /// </exception>
         /// <exception cref="ArgumentException">
-        /// <paramref name="child"/> is this composite or contains it, so inserting it would create a cycle.
+        /// <paramref name="child"/> is this composite, contains it, or already contains a cycle.
         /// </exception>
         /// <remarks>
         /// The arguments are checked first. Then <see cref="OnChildAdding"/> is called, which can still reject the
@@ -119,10 +119,10 @@ namespace DesignPatterns.Structural
                     $"The index must be between 0 and the number of children ({_children.Count}), inclusive.");
             }
 
-            if (IsOrContainsThis(validChild))
+            if (WouldIntroduceCycle(validChild))
             {
                 throw new ArgumentException(
-                    "Adding the component would create a cycle, because it is or contains this composite.",
+                    "Adding the component would make the hierarchy cyclic.",
                     nameof(child));
             }
 
@@ -242,9 +242,9 @@ namespace DesignPatterns.Structural
         /// </summary>
         /// <param name="child">The component that has been removed.</param>
         /// <remarks>
-        /// The child is no longer one of the <see cref="Children"/> and the composite is consistent, so the method can
-        /// use or modify the composite. An exception is propagated to the caller, but the child stays removed. The
-        /// default implementation does nothing.
+        /// One occurrence of the child has been removed; other occurrences may remain. The method can use or modify
+        /// the composite. An exception is propagated to the caller, but does not undo the removal.
+        /// The default implementation does nothing.
         /// </remarks>
         protected virtual void OnChildRemoved(TComponent child)
         {
@@ -263,40 +263,56 @@ namespace DesignPatterns.Structural
             return -1;
         }
 
-        // Iterative, so that a deep hierarchy cannot overflow the stack. The visited set keeps a component that is
-        // shared by several composites from being searched once per path, and guarantees termination even if a custom
-        // IComposite implementation is cyclic.
-        private bool IsOrContainsThis(TComponent component)
+        private bool WouldIntroduceCycle(TComponent component)
         {
             if (ReferenceEquals(component, this))
             {
                 return true;
             }
 
-            if (!(component is IComposite<TComponent> root))
+            // Covariance lets us follow even a child whose own component type is wider than TComponent.
+            if (!(component is IComposite<object> root))
             {
                 return false;
             }
 
-            var visited = new HashSet<object>(ReferenceComparer.Instance) { component };
-            var pending = new Stack<IComposite<TComponent>>();
-            pending.Push(root);
+            var children = root.Children;
+            if (children.Count == 0)
+            {
+                return false;
+            }
+
+            var path = new HashSet<object>(ReferenceComparer.Instance) { root };
+            var completed = new HashSet<object>(ReferenceComparer.Instance);
+            var pending = new Stack<(IComposite<object> Node, IReadOnlyList<object> Children, int Index)>();
+            pending.Push((root, children, 0));
 
             while (pending.Count > 0)
             {
-                var children = pending.Pop().Children;
-                for (var index = 0; index < children.Count; index++)
+                var (node, items, index) = pending.Pop();
+                if (index == items.Count)
                 {
-                    var descendant = children[index];
-                    if (ReferenceEquals(descendant, this))
+                    path.Remove(node);
+                    completed.Add(node);
+                    continue;
+                }
+
+                pending.Push((node, items, index + 1));
+                var child = items[index];
+                if (ReferenceEquals(child, this))
+                {
+                    return true;
+                }
+
+                if (child is IComposite<object> composite && !completed.Contains(composite))
+                {
+                    // Reaching an ancestor closes a cycle; reaching a completed node only shares a subtree.
+                    if (!path.Add(composite))
                     {
                         return true;
                     }
 
-                    if (descendant is IComposite<TComponent> composite && visited.Add(descendant))
-                    {
-                        pending.Push(composite);
-                    }
+                    pending.Push((composite, composite.Children, 0));
                 }
             }
 
