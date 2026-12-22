@@ -20,7 +20,7 @@ clone the repository.
 | `DesignPatterns`            | `netstandard2.0`, `net8.0` | Reusable library with no external package dependencies.                                   |
 | `DesignPatterns.Samples`    | `net9.0`                   | Console examples for every pattern.                                                       |
 | `DesignPatterns.Tests`      | `net9.0`                   | xUnit tests for the library.                                                              |
-| `DesignPatterns.Benchmarks` | `net9.0`                   | BenchmarkDotNet project scaffold; no benchmarks are currently wired into its entry point. |
+| `DesignPatterns.Benchmarks` | `net9.0`                   | BenchmarkDotNet comparisons of collection creation and reuse. |
 
 The library's target frameworks determine application compatibility; building and running the entire solution requires
 the SDK above.
@@ -164,6 +164,45 @@ restores the default. Keep sort keys and comparer behavior fixed while items are
 The in-place sort retains duplicates but is not stable. Failed sorts leave the order unknown without rollback.
 The collection is not thread-safe, even for concurrent reads.
 
+### Collection pools
+
+[`CollectionsPool`](DesignPatterns/Pool/Collections/CollectionsPool.cs) rents empty lists, sets, dictionaries,
+queues, stacks and linked lists. Each closed type has an independent, synchronized pool. The collection itself
+belongs to one caller; return it exactly once and never use it afterwards. A duplicate still cached is ignored,
+but a stale reference cannot be distinguished from a fresh rental.
+
+```csharp
+using DesignPatterns.Pool.Collections;
+
+// Optional startup configuration; changing it drops cached entries and resets this pool's counters.
+ListPool<int>.Configure(new CollectionPoolOptions(maxRetainedPerBucket: 4,
+    maxRetainedCapacity: 4096, maxRetainedTotal: 32));
+var values = CollectionsPool.RentList<int>(128);
+try
+{
+    values.Add(42);
+}
+finally
+{
+    CollectionsPool.Return(values);
+}
+var snapshot = ListPool<int>.Statistics;
+```
+
+The limits shown are the defaults. A size hint selects the first available matching or larger bucket,
+not a guaranteed minimum capacity. Sizes round up to powers of two (0 shares 1). Lists use capacity;
+other types use the count before clearing. Linked lists reuse only the list, not its nodes. Returns clear
+even rejected collections. Custom comparers and derived types are not cached.
+
+On .NET 8 the limit also checks actual buffer capacity. On .NET Standard 2.0 sets, dictionaries, queues
+and stacks have no public capacity query, so the limit applies to count and these pools use weak references.
+GC may reclaim even small entries. Statistics are consistent snapshots per pool; discarded entries include
+rejected returns and observed expired references.
+
+Run the [benchmarks](DesignPatterns.Benchmarks/CollectionsPoolBenchmarks.cs) with
+`dotnet run --project DesignPatterns.Benchmarks -c Release -- --filter "*CollectionsPool*" --job short --iterationTime 150`.
+Each operation writes 128 integers, including return and cleanup for pooled collections.
+
 ## Project Structure
 
 ```text
@@ -174,10 +213,11 @@ DesignPatterns\              Reusable library
     Behavioral\             11 behavioral patterns
     Pool\                   Object reuse utilities
     Collections\            Reusable collection utilities
+    Pool\                   Bucket-based collection pools
     Polyfills\              Compatibility attributes for older targets
 DesignPatterns.Samples\      Console examples and per-pattern README files
 DesignPatterns.Tests\        xUnit tests organized by category and pattern
-DesignPatterns.Benchmarks\   BenchmarkDotNet scaffold
+DesignPatterns.Benchmarks\   BenchmarkDotNet benchmarks
 .github\workflows\           Quality checks, PR title checks, and releases
 ```
 
