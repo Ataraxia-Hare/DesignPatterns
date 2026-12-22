@@ -17,7 +17,7 @@ clone the repository.
 
 | Project                     | Target framework           | Purpose                                                                                   |
 |-----------------------------|----------------------------|-------------------------------------------------------------------------------------------|
-| `DesignPatterns`            | `netstandard2.0`, `net8.0` | Reusable library with no external package dependencies.                                   |
+| `DesignPatterns`            | `netstandard2.0`, `net8.0` | Uses Microsoft's `System.Memory` compatibility package only on `netstandard2.0`.           |
 | `DesignPatterns.Samples`    | `net9.0`                   | Console examples for every pattern.                                                       |
 | `DesignPatterns.Tests`      | `net9.0`                   | xUnit tests for the library.                                                              |
 | `DesignPatterns.Benchmarks` | `net9.0`                   | BenchmarkDotNet comparisons of collection creation and reuse. |
@@ -160,6 +160,21 @@ restores the default. Keep sort keys and comparer behavior fixed while items are
 The in-place sort retains duplicates but is not stable. Failed sorts leave the order unknown without rollback.
 The collection is not thread-safe, even for concurrent reads.
 
+### Pooled arrays
+
+[`PooledArray<T>`](DesignPatterns/Pool/Buffers/PooledArray.cs) owns a contiguous rental until resized or disposed.
+Use `Clear()` to reuse capacity and `TrimExcess()` to release excess storage. Pooling can reduce allocations but
+does not eliminate them. Do not share an instance across threads or keep spans or element references across mutations.
+
+```csharp
+using DesignPatterns.Pool.Buffers;
+
+using var values = new PooledArray<int>(capacity: 32, clearArray: true);
+values.Add(42);
+values.Span[0]++;
+Console.WriteLine(values.Pop()); // 43
+```
+
 ### Collection pools
 
 [`CollectionsPool`](DesignPatterns/Pool/Collections/CollectionsPool.cs) rents empty lists, sets, dictionaries,
@@ -208,7 +223,7 @@ DesignPatterns\              Reusable library
     Structural\             7 structural patterns
     Behavioral\             11 behavioral patterns
     Collections\            Reusable collection utilities
-    Pool\                   Bucket-based collection pools
+    Pool\                   Pooled arrays and bucket-based collection pools
     Polyfills\              Compatibility attributes for older targets
 DesignPatterns.Samples\      Console examples and per-pattern README files
 DesignPatterns.Tests\        xUnit tests organized by category and pattern
