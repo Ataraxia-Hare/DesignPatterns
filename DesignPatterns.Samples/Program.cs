@@ -1,5 +1,6 @@
 using DesignPatterns.Samples.Behavioral;
 using DesignPatterns.Samples.Creational;
+using DesignPatterns.Samples.Pool;
 using DesignPatterns.Samples.Structural;
 
 namespace DesignPatterns.Samples;
@@ -51,5 +52,6 @@ internal class Program
         InterpreterRulesSample.Run();
         StrategySample.Run();
         DelegateStrategySample.Run();
+        ObjectPoolSample.Run();
     }
 }

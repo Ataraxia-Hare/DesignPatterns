@@ -92,6 +92,10 @@ Organize algorithms, responsibilities, and collaboration between objects.
 | Template Method         | Define a fixed workflow with customizable steps.                         | [Guide](DesignPatterns.Samples/Behavioral/TemplateMethod/README.md) / [Source](DesignPatterns/Behavioral/TemplateMethod/) / [Tests](DesignPatterns.Tests/Behavioral/TemplateMethod/)                      |
 | Visitor                 | Add operations to a stable element structure, such as shapes.            | [Guide](DesignPatterns.Samples/Behavioral/Visitor/README.md) / [Source](DesignPatterns/Behavioral/Visitor/) / [Tests](DesignPatterns.Tests/Behavioral/Visitor/)                                           |
 
+### Pool (outside the GoF catalog)
+
+[Object Pool guide](DesignPatterns.Samples/Pool/ObjectPool/README.md) / [Source](DesignPatterns/Pool/ObjectPool/) / [Tests](DesignPatterns.Tests/Pool/ObjectPool/) — reuse objects with a thread-safe, bounded idle cache.
+
 ## Usage Example
 
 Reference [`DesignPatterns.csproj`](DesignPatterns/DesignPatterns.csproj) from your application. For example, from your
@@ -207,6 +211,7 @@ DesignPatterns\              Reusable library
     Creational\             5 creational patterns
     Structural\             7 structural patterns
     Behavioral\             11 behavioral patterns
+    Pool\                   Object reuse utilities
     Collections\            Reusable collection utilities
     Pool\                   Bucket-based collection pools
     Polyfills\              Compatibility attributes for older targets
