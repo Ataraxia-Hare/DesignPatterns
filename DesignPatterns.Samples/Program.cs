@@ -53,5 +53,6 @@ internal class Program
         StrategySample.Run();
         DelegateStrategySample.Run();
         ObjectPoolSample.Run();
+        PooledObjectSample.Run();
     }
 }

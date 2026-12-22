@@ -53,3 +53,15 @@ Callbacks can run concurrently. Exceptions propagate; a failed reset leaves the 
 the caller. Even a full or zero-capacity pool runs reset before dropping an item.
 `Clear()` drops idle items without disposal and invalidates pending returns, even if
 their reset finishes later. Outstanding borrows can still be returned after the clear.
+
+## One static pool per type
+
+[PooledObjectSample.cs](PooledObjectSample.cs) derives `DamageInfo` from
+`PooledObject<DamageInfo>` and overrides `Reset()` to clear both event fields.
+Use `Rent()` and return the instance in `finally` after the last consumer finishes.
+`Return(null)` does nothing. Never use a returned instance or return it twice.
+
+Each closed type gets its own lazy pool with the default 32 idle slots.
+`DamageInfo.Clear()` affects only that pool, with the same pending-return rules as above.
+Pool operations are thread-safe; the event itself is not synchronized.
+Use `ObjectPool<T>` directly for custom capacity or a separate pool per consumer.
