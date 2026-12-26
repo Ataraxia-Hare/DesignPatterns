@@ -1,7 +1,8 @@
 # DesignPatterns
 
-A C# collection of all 23 Gang of Four (GoF) design patterns, with reusable implementations, runnable examples, and unit
-tests. Explore how each pattern works, when to use it, and the trade-offs involved.
+This C# library covers all 23 Gang of Four (GoF) design patterns and additional
+[non-GoF patterns and utilities](#non-gof-patterns-and-utilities) for pooling, collections, and handles.
+The catalog links to usage guides, implementations, and unit tests.
 
 The library provides generic contracts, base classes, and helpers rather than application-specific business logic. Each
 pattern's sample README explains its roles, usage, and implementation details.
@@ -46,7 +47,7 @@ or [Singleton](DesignPatterns.Samples/Creational/Singleton/README.md) for shared
 
 ## Pattern Catalog
 
-Each entry links to its sample guide, library implementation, and unit tests.
+Each entry links to its guide, library implementation, and unit tests.
 
 ### Creational Patterns
 
@@ -92,9 +93,15 @@ Organize algorithms, responsibilities, and collaboration between objects.
 | Template Method         | Define a fixed workflow with customizable steps.                         | [Guide](DesignPatterns.Samples/Behavioral/TemplateMethod/README.md) / [Source](DesignPatterns/Behavioral/TemplateMethod/) / [Tests](DesignPatterns.Tests/Behavioral/TemplateMethod/)                      |
 | Visitor                 | Add operations to a stable element structure, such as shapes.            | [Guide](DesignPatterns.Samples/Behavioral/Visitor/README.md) / [Source](DesignPatterns/Behavioral/Visitor/) / [Tests](DesignPatterns.Tests/Behavioral/Visitor/)                                           |
 
-### Pool (outside the GoF catalog)
+### Non-GoF Patterns and Utilities
 
-[Object Pool guide](DesignPatterns.Samples/Pool/ObjectPool/README.md) / [Source](DesignPatterns/Pool/ObjectPool/) / [Tests](DesignPatterns.Tests/Pool/ObjectPool/) — reuse objects with a thread-safe, bounded idle cache.
+| Pattern          | Purpose                                                      | Resources |
+|------------------|--------------------------------------------------------------|-----------|
+| Object Pool      | Reuse objects with a thread-safe, bounded idle cache.         | [Guide](DesignPatterns.Samples/Pool/ObjectPool/README.md) / [Source](DesignPatterns/Pool/ObjectPool/) / [Tests](DesignPatterns.Tests/Pool/ObjectPool/) |
+| Pooled Array     | Rent a contiguous buffer that grows as you add elements.     | [Guide](DesignPatterns.Samples/Pool/Buffers/README.md) / [Source](DesignPatterns/Pool/Buffers/PooledArray.cs) / [Tests](DesignPatterns.Tests/Pool/Buffers/PooledArrayTests.cs) |
+| Collection Pools | Rent and return reusable collections by type and size.       | [Guide](DesignPatterns.Samples/Pool/Collections/README.md) / [Source](DesignPatterns/Pool/Collections/) / [Tests](DesignPatterns.Tests/Pool/Collections/CollectionsPoolTests.cs) |
+| LazySortList     | Defer sorting until an operation needs ordered elements.     | [Guide](DesignPatterns.Samples/Collections/LazySortList/README.md) / [Source](DesignPatterns/Collections/LazySortList.cs) / [Tests](DesignPatterns.Tests/Collections/LazySortListTests.cs) |
+| DefaultHandle    | Replace a handle and restore its original default instance.  | [Guide](DesignPatterns.Samples/Containers/DefaultHandle/README.md) / [Source](DesignPatterns/Containers/DefaultHandle.cs) / [Tests](DesignPatterns.Tests/Containers/DefaultHandleTests.cs) |
 
 ## Usage Example
 
@@ -138,95 +145,6 @@ Patterns are tools, not requirements: use them when they clarify a real design p
 and exception behavior vary by implementation; consult the relevant guide and API documentation rather than assuming a
 shared policy.
 
-## Collections
-
-[`LazySortList<T>`](DesignPatterns/Collections/LazySortList.cs) batches writes when you need ordered reads but
-do not need to maintain order after every append. See the [tests](DesignPatterns.Tests/Collections/LazySortListTests.cs).
-
-```csharp
-using System.Collections.Generic;
-using DP.Collections;
-
-var numbers = new LazySortList<int> { 3, 1 };
-numbers.AddRange(new[] { 4, 2 }); // No comparisons yet. IsSorted is false.
-var first = numbers[0];           // Sorts once and returns 1.
-numbers.EnsureSorted();           // No additional comparisons.
-
-numbers.Sort(Comparer<int>.Create((x, y) => y.CompareTo(x)));
-numbers.Add(5);                   // Retains descending order for the next read.
-foreach (var number in numbers)   // Sorts before enumeration: 5, 4, 3, 2, 1.
-    System.Console.WriteLine(number);
-
-var byLength = Comparer<string>.Create((x, y) => x.Length.CompareTo(y.Length));
-var words = new LazySortList<string>(byLength) { "pear", "fig", "banana" };
-var shortest = words[0];          // "fig"
-```
-
-The list implements both `IReadOnlyList<T>` and `ICollection<T>`. `CopyTo` copies in enumeration order.
-All indices are sorted positions. Indexer reads **and writes**, `IndexOf`, `RemoveAt`, `GetEnumerator`, `CopyTo`, `Sort()`
-and `EnsureSorted()` sort only when needed. A replacement or nonempty append marks the order unknown unless
-at most one item remains. `Sort(comparer)` changes the retained ordering and applies it immediately; `null`
-restores the default. Keep sort keys and comparer behavior fixed while items are stored.
-
-`Count`, `Capacity`, `IsSorted`, `Contains`, `Remove` and `Clear` never sort. Removal preserves known order;
-`Clear` resets it to sorted. Searches and removal by value use default equality, not ordering equivalence.
-The in-place sort retains duplicates but is not stable. Failed sorts leave the order unknown without rollback.
-The collection is not thread-safe, even for concurrent reads.
-
-### Pooled arrays
-
-[`PooledArray<T>`](DesignPatterns/Pool/Buffers/PooledArray.cs) owns a contiguous rental until resized or disposed.
-Use `Clear()` to reuse capacity and `TrimExcess()` to release excess storage. Pooling can reduce allocations but
-does not eliminate them. Do not share an instance across threads or keep spans or element references across mutations.
-
-```csharp
-using DP.Pool;
-
-using var values = new PooledArray<int>(capacity: 32, clearArray: true);
-values.Add(42);
-values.Span[0]++;
-Console.WriteLine(values.Pop()); // 43
-```
-
-### Collection pools
-
-[`CollectionsPool`](DesignPatterns/Pool/Collections/CollectionsPool.cs) rents empty lists, sets, dictionaries,
-queues, stacks and linked lists. Each closed type has an independent, synchronized pool. The collection itself
-belongs to one caller; return it exactly once and never use it afterwards. A duplicate still cached is ignored,
-but a stale reference cannot be distinguished from a fresh rental.
-
-```csharp
-using DP.Pool;
-
-// Optional startup configuration; changing it drops cached entries and resets this pool's counters.
-ListPool<int>.Configure(new CollectionPoolOptions(maxRetainedPerBucket: 4,
-    maxRetainedCapacity: 4096, maxRetainedTotal: 32));
-var values = CollectionsPool.RentList<int>(128);
-try
-{
-    values.Add(42);
-}
-finally
-{
-    CollectionsPool.Return(values);
-}
-var snapshot = ListPool<int>.Statistics;
-```
-
-The limits shown are the defaults. A size hint selects the first available matching or larger bucket,
-not a guaranteed minimum capacity. Sizes round up to powers of two (0 shares 1). Lists use capacity;
-other types use the count before clearing. Linked lists reuse only the list, not its nodes. Returns clear
-even rejected collections. Custom comparers and derived types are not cached.
-
-On .NET 8 the limit also checks actual buffer capacity. On .NET Standard 2.0 sets, dictionaries, queues
-and stacks have no public capacity query, so the limit applies to count and these pools use weak references.
-GC may reclaim even small entries. Statistics are consistent snapshots per pool; discarded entries include
-rejected returns and observed expired references.
-
-Run the [benchmarks](DesignPatterns.Benchmarks/CollectionsPoolBenchmarks.cs) with
-`dotnet run --project DesignPatterns.Benchmarks -c Release -- --filter "*CollectionsPool*" --job short --iterationTime 150`.
-Each operation writes 128 integers, including return and cleanup for pooled collections.
-
 ## Project Structure
 
 ```text
@@ -237,6 +155,7 @@ DesignPatterns\              Reusable library
     Behavioral\             11 behavioral patterns
     Pool\                   Object pools, pooled arrays and bucket-based collection pools
     Collections\            Reusable collection utilities
+    Containers\             Replaceable handles with persistent defaults
     Polyfills\              Compatibility attributes for older targets
 DesignPatterns.Samples\      Console examples and per-pattern README files
 DesignPatterns.Tests\        xUnit tests organized by category and pattern
