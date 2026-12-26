@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Samples.Behavioral;
+namespace DP.Samples.Behavioral;
 
 public static class StateSample
 {

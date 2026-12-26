@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Defines how clients attach and detach observers without knowing a concrete subject.

@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// An aggregate in the Iterator pattern that creates independent cursors without exposing its storage.

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A generic base class for the Template Method pattern that fixes the execution order while letting derived

@@ -1,6 +1,4 @@
-using DesignPatterns.Creational;
-
-namespace DesignPatterns.Samples.Creational;
+namespace DP.Samples.Creational;
 
 public static class AbstractFactorySample
 {

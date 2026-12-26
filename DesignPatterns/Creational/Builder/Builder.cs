@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic base class for the Builder pattern. It separates the construction of a complex product from its

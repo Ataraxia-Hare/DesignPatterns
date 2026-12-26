@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Creates and restores opaque snapshots for the Memento pattern without exposing state to the caretaker.

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic base class for decorators in the Decorator pattern. A decorator wraps a component and implements the

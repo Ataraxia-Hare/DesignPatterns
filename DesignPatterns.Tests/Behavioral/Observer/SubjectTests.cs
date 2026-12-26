@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Tests.Behavioral;
+namespace DP.Tests.Behavioral;
 
 /// <summary>
 /// Tests observer registration, synchronous snapshot delivery, failures and nested notifications.
@@ -235,7 +233,7 @@ public class SubjectTests
     {
         var subject = new TestSubject<string>();
         var calls = new List<object>();
-        DesignPatterns.Behavioral.IObserver<object> observer = new CallbackObserver<object>(calls.Add);
+        DP.IObserver<object> observer = new CallbackObserver<object>(calls.Add);
 
         Assert.True(subject.Attach(observer));
         subject.Publish("specific");
@@ -465,7 +463,7 @@ public class SubjectTests
         }
     }
 
-    private sealed class CallbackObserver<TNotification> : DesignPatterns.Behavioral.IObserver<TNotification>,
+    private sealed class CallbackObserver<TNotification> : DP.IObserver<TNotification>,
         IDisposable
         where TNotification : notnull
     {
@@ -490,7 +488,7 @@ public class SubjectTests
         }
     }
 
-    private sealed class EqualObserver : DesignPatterns.Behavioral.IObserver<string>
+    private sealed class EqualObserver : DP.IObserver<string>
     {
         private readonly Action<string> _update;
 

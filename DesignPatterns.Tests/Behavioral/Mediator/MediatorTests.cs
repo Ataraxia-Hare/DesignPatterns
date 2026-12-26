@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Tests.Behavioral;
+namespace DP.Tests.Behavioral;
 
 /// <summary>
 /// Tests for mediator validation, synchronous dispatch and concrete coordination hooks.

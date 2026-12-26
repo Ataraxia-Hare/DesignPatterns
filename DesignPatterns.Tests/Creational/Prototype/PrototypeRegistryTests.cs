@@ -1,6 +1,4 @@
-using DesignPatterns.Creational;
-
-namespace DesignPatterns.Tests.Creational;
+namespace DP.Tests.Creational;
 
 /// <summary>
 /// Tests for <see cref="PrototypeRegistry{TKey,TPrototype}"/>.

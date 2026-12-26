@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A context for the Strategy pattern that delegates each execution to a caller-selected algorithm. The

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// Defines a factory that supplies shared flyweight objects, one for each distinct key.

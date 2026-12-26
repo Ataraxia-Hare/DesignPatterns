@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Tests.Behavioral;
+namespace DP.Tests.Behavioral;
 
 /// <summary>
 /// Tests for State context binding, explicit transitions and state-dependent behavior.

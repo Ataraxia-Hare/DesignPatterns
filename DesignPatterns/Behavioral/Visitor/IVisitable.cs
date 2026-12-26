@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Defines an element that accepts a visitor and dispatches to the operation for its concrete type.

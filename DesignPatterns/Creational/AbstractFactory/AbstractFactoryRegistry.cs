@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A thread-safe registry that selects a concrete factory at runtime by key.

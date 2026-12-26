@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Tests.Behavioral;
+namespace DP.Tests.Behavioral;
 
 /// <summary>
 /// Tests for the Strategy contract and <see cref="StrategyContext{TInput,TResult}"/>.

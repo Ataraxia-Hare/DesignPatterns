@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic, thread-safe abstraction for the Bridge pattern whose implementor can be exchanged at run time. Like

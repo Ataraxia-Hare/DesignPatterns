@@ -1,7 +1,5 @@
 using System.Collections;
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Tests.Behavioral;
+namespace DP.Tests.Behavioral;
 
 /// <summary>
 /// Tests for shared iterator state, reset hooks and resource lifetime.

@@ -1,4 +1,4 @@
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// Exposes the component that a decorator wraps, so that code can look through a stack of decorators to the

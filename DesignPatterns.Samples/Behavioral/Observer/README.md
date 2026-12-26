@@ -47,7 +47,7 @@ The subject decides when to call `Notify`. This sample announces every valid rea
 - Every callback receives the original notification, without copying. Use immutable notification objects when observers must see a stable value. The subject should finish updating its domain state before calling `Notify`.
 - The first observer exception stops the remaining delivery and propagates unchanged. Earlier callback effects, domain state and subscription changes are not rolled back; a later notification can still be sent normally.
 - Subjects strongly retain observers until detached or the subject becomes unreachable. They never own or dispose observers. Detach when a listener no longer needs notifications; one observer can subscribe to multiple independent subjects.
-- Instances are not thread-safe. This is the classic Observer pattern, not the .NET reactive `System.IObserver<T>` / `System.IObservable<T>` protocol: there are no completion callbacks, error channels or disposable subscription tokens. Fully qualify `DesignPatterns.Behavioral.IObserver<T>` when `System.IObserver<T>` is also in scope.
+- Instances are not thread-safe. This is the classic Observer pattern, not the .NET reactive `System.IObserver<T>` / `System.IObservable<T>` protocol: there are no completion callbacks, error channels or disposable subscription tokens. Fully qualify `DP.IObserver<T>` when `System.IObserver<T>` is also in scope.
 
 ## Run the Sample
 

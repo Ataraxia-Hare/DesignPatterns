@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A base iterator that manages cursor state while derived classes supply the traversal algorithm.

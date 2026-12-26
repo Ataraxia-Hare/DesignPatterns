@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A base class for a nonterminal Interpreter expression whose grammar rule combines two child expressions.

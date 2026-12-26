@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// Defines a component of a part-whole hierarchy that is made up of other components, as opposed to a leaf, which

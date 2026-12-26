@@ -98,6 +98,15 @@ Organize algorithms, responsibilities, and collaboration between objects.
 
 ## Usage Example
 
+All 23 GoF patterns use `using DP;`. Creational, Structural, and Behavioral are source folders, not namespaces.
+When migrating, replace the old category imports and add only the utility imports you need:
+
+| Import | Components |
+|--------|------------|
+| `using DP.Pool;` | Object pools, collection pools, and pooled arrays |
+| `using DP.Collections;` | Collection utilities such as `LazySortList<T>` |
+| `using DP.Containers;` | Handle management with `DefaultHandle<THandle, TDefault>` |
+
 Reference [`DesignPatterns.csproj`](DesignPatterns/DesignPatterns.csproj) from your application. For example, from your
 application directory, adjust the path to your checkout:
 
@@ -109,7 +118,7 @@ The Strategy pattern lets a client replace an algorithm without recreating its c
 
 ```csharp
 using System;
-using DesignPatterns.Behavioral;
+using DP;
 
 var pricing = new StrategyContext<decimal, decimal>(
     new DelegateStrategy<decimal, decimal>(subtotal => subtotal));
@@ -136,7 +145,7 @@ do not need to maintain order after every append. See the [tests](DesignPatterns
 
 ```csharp
 using System.Collections.Generic;
-using DesignPatterns.Collections;
+using DP.Collections;
 
 var numbers = new LazySortList<int> { 3, 1 };
 numbers.AddRange(new[] { 4, 2 }); // No comparisons yet. IsSorted is false.
@@ -171,7 +180,7 @@ Use `Clear()` to reuse capacity and `TrimExcess()` to release excess storage. Po
 does not eliminate them. Do not share an instance across threads or keep spans or element references across mutations.
 
 ```csharp
-using DesignPatterns.Pool.Buffers;
+using DP.Pool;
 
 using var values = new PooledArray<int>(capacity: 32, clearArray: true);
 values.Add(42);
@@ -187,7 +196,7 @@ belongs to one caller; return it exactly once and never use it afterwards. A dup
 but a stale reference cannot be distinguished from a fresh rental.
 
 ```csharp
-using DesignPatterns.Pool.Collections;
+using DP.Pool;
 
 // Optional startup configuration; changing it drops cached entries and resets this pool's counters.
 ListPool<int>.Configure(new CollectionPoolOptions(maxRetainedPerBucket: 4,

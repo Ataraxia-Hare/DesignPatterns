@@ -1,7 +1,7 @@
 using System.Text;
-using DesignPatterns.Pool;
+using DP.Pool;
 
-namespace DesignPatterns.Samples.Pool;
+namespace DP.Samples.Pool;
 
 /// <summary>Shows how to reuse text buffers and request state.</summary>
 internal static class ObjectPoolSample

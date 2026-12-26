@@ -1,4 +1,4 @@
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic singleton implementation that ensures only one instance of a class is created and provides a global

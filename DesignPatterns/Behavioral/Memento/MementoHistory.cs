@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A caretaker that retains opaque snapshots for one originator and manages undo and redo history.

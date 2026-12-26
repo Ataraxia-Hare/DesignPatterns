@@ -1,4 +1,4 @@
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// Defines an object that can create copies of itself, so that new objects can be produced by cloning an existing

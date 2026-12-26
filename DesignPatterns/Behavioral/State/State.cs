@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A base class for the State pattern that validates a context before delegating a request to concrete behavior.

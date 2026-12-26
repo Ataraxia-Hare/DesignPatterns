@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     /// <summary>Thread-safe access to shared pools, one per closed collection type.</summary>
     /// <remarks>

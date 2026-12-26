@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Traverses a read-only list in index order or reverse index order using an independent cursor.

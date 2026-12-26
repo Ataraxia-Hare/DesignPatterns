@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A generic base class for the Command pattern that stores the receiver of an encapsulated request. Derived

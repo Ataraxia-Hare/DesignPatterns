@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A terminal expression that returns the same literal value for every interpretation, independently of context.

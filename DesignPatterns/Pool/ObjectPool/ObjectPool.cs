@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace DesignPatterns.Pool
+namespace DP.Pool
 {
     /// <summary>Provides thread-safe reuse of objects with a bounded idle cache.</summary>
     /// <typeparam name="T">The reference or value type to reuse. Null items are not supported.</typeparam>

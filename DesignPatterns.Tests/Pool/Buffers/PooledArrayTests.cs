@@ -1,7 +1,7 @@
 using System.Buffers;
-using DesignPatterns.Pool.Buffers;
+using DP.Pool;
 
-namespace DesignPatterns.Tests.Pool.Buffers;
+namespace DP.Tests.Pool.Buffers;
 
 /// <summary>Sequence, lifetime, and rental contracts for pooled arrays.</summary>
 public class PooledArrayTests

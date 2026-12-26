@@ -6,7 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 #endif
 
-namespace DesignPatterns.Pool.Buffers
+namespace DP.Pool
 {
     /// <summary>A growable, contiguous sequence that owns its storage rented from an array pool.</summary>
     /// <typeparam name="T">The element type.</typeparam>

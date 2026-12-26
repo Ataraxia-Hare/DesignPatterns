@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     /// <summary>Shared linked list pool bucketed by count. Nodes are not pooled. See <see cref="CollectionsPool"/>.</summary>
     public static class LinkedListPool<T>

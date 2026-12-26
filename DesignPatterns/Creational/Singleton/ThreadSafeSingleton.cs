@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic, thread-safe singleton implementation that ensures only one instance of a class is created, even when

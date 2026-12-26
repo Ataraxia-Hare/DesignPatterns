@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic base class for the Proxy pattern. A proxy implements the same interface as a real subject and stands

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic abstraction for the Bridge pattern. It decouples an abstraction from its implementation so that both

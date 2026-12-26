@@ -1,4 +1,4 @@
-namespace DesignPatterns.Pool
+namespace DP.Pool
 {
     /// <summary>Provides a lazily initialized, independent <see cref="ObjectPool{T}"/> for each closed type.</summary>
     /// <typeparam name="T">The concrete type deriving from this class with itself as the type argument.</typeparam>

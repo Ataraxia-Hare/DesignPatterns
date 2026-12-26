@@ -1,9 +1,9 @@
-using DesignPatterns.Samples.Behavioral;
-using DesignPatterns.Samples.Creational;
-using DesignPatterns.Samples.Pool;
-using DesignPatterns.Samples.Structural;
+using DP.Samples.Behavioral;
+using DP.Samples.Creational;
+using DP.Samples.Pool;
+using DP.Samples.Structural;
 
-namespace DesignPatterns.Samples;
+namespace DP.Samples;
 
 internal class Program
 {

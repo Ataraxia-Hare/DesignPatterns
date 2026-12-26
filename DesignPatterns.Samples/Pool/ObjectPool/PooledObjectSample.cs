@@ -1,6 +1,6 @@
-using DesignPatterns.Pool;
+using DP.Pool;
 
-namespace DesignPatterns.Samples.Pool;
+namespace DP.Samples.Pool;
 
 /// <summary>Shows how to reuse damage events without passing around a pool.</summary>
 internal static class PooledObjectSample

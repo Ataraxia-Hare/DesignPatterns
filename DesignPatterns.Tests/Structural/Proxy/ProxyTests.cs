@@ -1,7 +1,5 @@
 using System.Runtime.CompilerServices;
-using DesignPatterns.Structural;
-
-namespace DesignPatterns.Tests.Structural;
+namespace DP.Tests.Structural;
 
 /// <summary>
 /// Tests for <see cref="Proxy{TSubject}"/>.

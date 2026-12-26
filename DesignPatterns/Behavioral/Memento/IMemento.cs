@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// An opaque snapshot of an originator's state, retained by a caretaker without exposing its contents.

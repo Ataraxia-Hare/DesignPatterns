@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A base class for the Facade pattern. A facade offers clients a simple, higher-level interface to a set of

@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Defines how colleagues report events to a mediator, which coordinates their interaction without making them

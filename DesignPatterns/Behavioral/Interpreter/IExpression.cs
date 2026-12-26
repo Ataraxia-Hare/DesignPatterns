@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Represents an expression in a language's abstract syntax tree. Terminal expressions interpret individual

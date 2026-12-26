@@ -1,4 +1,4 @@
-namespace DesignPatterns.Pool
+namespace DP.Pool
 {
     /// <summary>Defines how an object prepares for reuse by another borrower.</summary>
     public interface IPoolObject

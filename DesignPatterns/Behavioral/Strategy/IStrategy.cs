@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Represents an interchangeable algorithm in the Strategy pattern. A context delegates work to this contract

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic creator for the Factory Method pattern whose factory method receives a parameter that tells it which

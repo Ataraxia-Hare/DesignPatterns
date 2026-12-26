@@ -1,4 +1,4 @@
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic prototype implementation that creates new objects by copying an existing instance instead of
