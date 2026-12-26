@@ -1,4 +1,4 @@
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     /// <summary>Atomic snapshot of one pool since its last configuration, taken under its lock.</summary>
     public readonly struct CollectionPoolStatistics

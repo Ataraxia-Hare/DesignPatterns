@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A thread-safe flyweight factory that creates the flyweight for a key the first time it is requested and keeps

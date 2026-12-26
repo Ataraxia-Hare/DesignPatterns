@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     /// <summary>Shared list pool bucketed by actual capacity. See <see cref="CollectionsPool"/> for ownership rules.</summary>
     public static class ListPool<T>

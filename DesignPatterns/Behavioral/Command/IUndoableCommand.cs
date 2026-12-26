@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A command that can reverse its most recent successful execution.

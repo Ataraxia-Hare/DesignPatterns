@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace DesignPatterns.Containers
+namespace DP.Containers
 {
     /// <summary>
     /// Provides a replaceable handle with a persistent default instance.

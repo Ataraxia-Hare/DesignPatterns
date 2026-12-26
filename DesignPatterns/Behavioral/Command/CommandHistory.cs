@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// An invoker that executes reversible commands and keeps undo and redo history in last-in, first-out order.

@@ -1,11 +1,11 @@
 # Object Pool
 
-`DesignPatterns.Pool.ObjectPool<T>` caches up to `MaxCapacity` idle items (default 32).
+`DP.Pool.ObjectPool<T>` caches up to `MaxCapacity` idle items (default 32).
 It does not limit concurrent borrowers. `Count` is a snapshot, not a reservation.
 
 ```csharp
 using System.Text;
-using DesignPatterns.Pool;
+using DP.Pool;
 
 var pool = new ObjectPool<StringBuilder>(
     factory: static () => new StringBuilder(),

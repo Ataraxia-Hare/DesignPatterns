@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     /// <summary>Shared default-comparer dictionary pool bucketed by count. See <see cref="CollectionsPool"/>.</summary>
     public static class DictionaryPool<TKey, TValue> where TKey : notnull

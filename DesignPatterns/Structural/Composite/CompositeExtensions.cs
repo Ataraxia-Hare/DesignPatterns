@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// Provides traversal operations for components that implement <see cref="IComposite{TComponent}"/>.

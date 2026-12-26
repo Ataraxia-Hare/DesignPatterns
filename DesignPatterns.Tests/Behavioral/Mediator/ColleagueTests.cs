@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Tests.Behavioral;
+namespace DP.Tests.Behavioral;
 
 /// <summary>
 /// Tests for colleague binding and communication through a mediator without direct peer references.

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A base class for a colleague that reports events to a mediator instead of knowing the other colleagues.

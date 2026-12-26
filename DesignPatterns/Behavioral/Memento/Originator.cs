@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A Memento originator that hides captured state in a private snapshot and restricts restoration to its creator.

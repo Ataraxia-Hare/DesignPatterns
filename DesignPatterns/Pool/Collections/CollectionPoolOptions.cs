@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     /// <summary>Immutable limits applied independently to each closed collection type.</summary>
     public sealed class CollectionPoolOptions

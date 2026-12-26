@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A thread-safe flyweight factory that keeps weak references to flyweights, allowing the garbage collector to

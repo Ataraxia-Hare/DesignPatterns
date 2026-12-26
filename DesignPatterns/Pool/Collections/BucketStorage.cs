@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Pool.Collections
+namespace DP.Pool
 {
     internal sealed class BucketStorage<T> where T : class
     {

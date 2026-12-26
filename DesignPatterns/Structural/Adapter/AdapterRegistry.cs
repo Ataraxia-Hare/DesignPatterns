@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A thread-safe registry of adapter factories that converts objects of unrelated types into one target type,

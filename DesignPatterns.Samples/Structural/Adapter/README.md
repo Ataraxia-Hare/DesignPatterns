@@ -105,7 +105,7 @@ Adapter: MailNotifier
 [sms] +1-555-0100: Disk is almost full
 FaxMachine: no adapter is registered, skipped.
 [chat] #alerts: Disk is almost full
-Adapt threw InvalidOperationException: No adapter is registered for objects of type DesignPatterns.Samples.Structural.AdapterRegistrySample+FaxMachine.
+Adapt threw InvalidOperationException: No adapter is registered for objects of type DP.Samples.Structural.AdapterRegistrySample+FaxMachine.
 -- Replace and remove registrations --
 [chat] #alerts: Release candidate is ready
 [chat] #releases: Release candidate is ready

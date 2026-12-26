@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Encapsulates a request as an object, separating the code that invokes the request from the receiver that

@@ -1,7 +1,7 @@
 using System.Collections;
-using DesignPatterns.Collections;
+using DP.Collections;
 
-namespace DesignPatterns.Tests.Collections;
+namespace DP.Tests.Collections;
 
 /// <summary>Tests deferred ordering and mutation of <see cref="LazySortList{T}"/>.</summary>
 public class LazySortListTests

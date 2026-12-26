@@ -1,8 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Text;
-using DesignPatterns.Structural;
-
-namespace DesignPatterns.Samples.Structural;
+namespace DP.Samples.Structural;
 
 public static class WeakFlyweightFactorySample
 {

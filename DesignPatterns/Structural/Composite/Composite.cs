@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic base class for the composite role of the Composite pattern. It composes components into tree

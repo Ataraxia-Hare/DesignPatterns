@@ -1,4 +1,4 @@
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Defines the observer role that receives pushed notifications from a subject without coupling the subject to

@@ -1,6 +1,6 @@
 using BenchmarkDotNet.Running;
 
-namespace DesignPatterns.Benchmarks;
+namespace DP.Benchmarks;
 
 public class Program
 {

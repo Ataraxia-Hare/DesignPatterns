@@ -1,6 +1,6 @@
-using DesignPatterns.Containers;
+using DP.Containers;
 
-namespace DesignPatterns.Tests.Containers;
+namespace DP.Tests.Containers;
 
 /// <summary>
 /// Tests for <see cref="DefaultHandle{THandle,TDefault}"/>.

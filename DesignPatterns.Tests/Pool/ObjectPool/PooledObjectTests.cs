@@ -1,6 +1,6 @@
-using DesignPatterns.Pool;
+using DP.Pool;
 
-namespace DesignPatterns.Tests.Pool;
+namespace DP.Tests.Pool;
 
 /// <summary>Tests the static pool lifecycle and isolation between closed types.</summary>
 public class PooledObjectTests

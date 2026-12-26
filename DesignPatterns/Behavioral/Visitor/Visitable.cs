@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A base class for a Visitor element that validates visitors before dispatching to a concrete element's hook.

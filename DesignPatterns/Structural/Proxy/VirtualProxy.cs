@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic base class for a virtual proxy, a <see cref="Proxy{TSubject}"/> that defers creating an expensive
@@ -23,7 +23,7 @@ namespace DesignPatterns.Structural
     /// <para>
     /// If <see cref="CreateSubject"/> throws or returns <see langword="null"/>, the invocation fails like an operation
     /// of the subject would: <see cref="Proxy{TSubject}.OnInvocationFailed(string, Exception)"/> is called and the
-    /// exception is propagated to the caller. Unlike <see cref="Creational.ThreadSafeSingleton{T}"/>, the failure is not
+    /// exception is propagated to the caller. Unlike <see cref="ThreadSafeSingleton{T}"/>, the failure is not
     /// cached, so the next invocation tries to create the subject again, which allows recovering from transient
     /// failures such as an unavailable file or network connection.
     /// </para>

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// A base handler for the Chain of Responsibility pattern that forwards a request until one handler accepts it.

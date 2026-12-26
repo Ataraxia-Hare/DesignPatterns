@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic abstract factory that creates a family of related products without exposing their concrete types to

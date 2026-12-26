@@ -1,7 +1,7 @@
 using System.Text;
-using DesignPatterns.Pool;
+using DP.Pool;
 
-namespace DesignPatterns.Tests.Pool;
+namespace DP.Tests.Pool;
 
 /// <summary>Tests object ownership, callback behavior and cache limits.</summary>
 public class ObjectPoolTests

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Behavioral
+namespace DP
 {
     /// <summary>
     /// Adapts a delegate to the Strategy contract so that a small algorithm can be supplied without defining a

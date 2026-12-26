@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A generic creator for the Factory Method pattern. It defines the operation for creating a product while letting

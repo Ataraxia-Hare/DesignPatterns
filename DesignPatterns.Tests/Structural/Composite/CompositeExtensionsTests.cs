@@ -1,6 +1,4 @@
-using DesignPatterns.Structural;
-
-namespace DesignPatterns.Tests.Structural;
+namespace DP.Tests.Structural;
 
 /// <summary>
 /// Tests for the traversal operations in <see cref="CompositeExtensions"/>.

@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes;
-using DesignPatterns.Pool.Collections;
+using DP.Pool;
 
-namespace DesignPatterns.Benchmarks;
+namespace DP.Benchmarks;
 
 [MemoryDiagnoser]
 public class CollectionsPoolBenchmarks

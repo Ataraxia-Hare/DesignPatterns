@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// A thread-safe registry of prototypes that creates new objects by cloning the prototype registered under a key.

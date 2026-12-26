@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
-using DesignPatterns.Pool.Collections;
+using DP.Pool;
 
-namespace DesignPatterns.Tests.Pool.Collections;
+namespace DP.Tests.Pool.Collections;
 
 /// <summary>Shared pool contracts and collection-specific retention tests.</summary>
 public class CollectionsPoolTests

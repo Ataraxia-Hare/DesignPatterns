@@ -1,6 +1,4 @@
-using DesignPatterns.Behavioral;
-
-namespace DesignPatterns.Samples.Behavioral;
+namespace DP.Samples.Behavioral;
 
 public static class ObserverSample
 {
@@ -62,7 +60,7 @@ public static class ObserverSample
         }
     }
 
-    private sealed class TemperatureDisplay : DesignPatterns.Behavioral.IObserver<TemperatureReading>
+    private sealed class TemperatureDisplay : DP.IObserver<TemperatureReading>
     {
         public void Update(TemperatureReading notification)
         {
@@ -71,7 +69,7 @@ public static class ObserverSample
         }
     }
 
-    private sealed class TemperatureStatistics : DesignPatterns.Behavioral.IObserver<TemperatureReading>
+    private sealed class TemperatureStatistics : DP.IObserver<TemperatureReading>
     {
         private decimal _total;
         private int _count;

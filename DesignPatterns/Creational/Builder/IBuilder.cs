@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Creational
+namespace DP
 {
     /// <summary>
     /// Defines a builder that assembles a product step by step and hands out the finished product.

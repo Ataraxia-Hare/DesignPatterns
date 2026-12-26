@@ -1,7 +1,5 @@
 using System.Collections.Concurrent;
-using DesignPatterns.Creational;
-
-namespace DesignPatterns.Tests.Creational;
+namespace DP.Tests.Creational;
 
 /// <summary>
 /// Tests for <see cref="AbstractFactory"/>.

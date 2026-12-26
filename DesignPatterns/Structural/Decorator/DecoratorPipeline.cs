@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A thread-safe, reusable recipe for stacking decorators: an ordered list of decorator factories that wraps a

@@ -1,6 +1,6 @@
 using System;
 
-namespace DesignPatterns.Structural
+namespace DP
 {
     /// <summary>
     /// A generic base class for object adapters in the Adapter pattern. An adapter converts the interface of an

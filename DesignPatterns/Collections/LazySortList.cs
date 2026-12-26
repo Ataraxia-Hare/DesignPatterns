@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace DesignPatterns.Collections
+namespace DP.Collections
 {
     /// <summary>
     /// Stores items in a single list and defers sorting until an operation needs ordered data.
